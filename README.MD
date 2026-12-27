@@ -1,4 +1,4 @@
-# Deezer Classroom · Metal on iOS
+# Deezer Classroom · Metal and OpenGL ES on iOS
 
 Build a music-reactive logo in six fragment shader exercises. Start with a solid color, draw a rectangle, then use loops and audio levels to animate five columns.
 
@@ -10,13 +10,14 @@ Use Xcode 16 or newer with Swift 6, the Metal toolchain and a Metal-capable iPho
 
 1. Open `ShaderInitiation.xcodeproj`, select **ShaderInitiation**, choose a destination and press ⌘R.
 2. The app opens on **Solution 5**, the finished static logo. Pick **Solution 6** and tap **Play** to animate it with the bundled track. **Stop** resets the levels to silence.
-3. Choose **Exercise 1** and follow the [workshop guide](RESOURCES.MD). Edit [Classroom.metal](ShaderInitiation/shaders/Classroom.metal), rebuild and select your exercise again.
+3. Use the renderer menu to switch between **Metal** and **OpenGL ES** without changing lessons. Metal is the default. The app remembers your renderer across rebuilds.
+4. Choose **Exercise 1** and follow the [workshop guide](RESOURCES.MD). Edit [EX_1.metal](ShaderInitiation/shaders/Metal/EX_1.metal) or [EX_1.fsh](ShaderInitiation/shaders/GLSL/EX_1.fsh), rebuild and select your exercise again.
 
-The [original slides](Slides/) cover GLSL and OpenGL ES. The current app uses a SwiftUI lesson picker, a MetalKit view and a single full-screen triangle. Xcode compiles the shaders into the app’s default Metal library.
+The [original slides](Slides/) cover GLSL and OpenGL ES. Both renderers draw one full-screen triangle and share audio metering. Xcode builds the Metal files into the default library. The OpenGL ES 2 renderer loads the selected vertex and fragment files from the app bundle and reports compiler errors on screen. Apple deprecated OpenGL ES in iOS 12. This path is included for teaching on runtimes that still support it.
 
 ## Tests
 
-Press ⌘U with a Metal-capable iOS 17 or newer simulator selected. The Swift Testing suite checks audio metering, loads every pipeline and reads pixels from offscreen Metal renders. To run it from Terminal, substitute an installed simulator name if needed.
+Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks audio metering, loads every lesson in both renderers and reads pixels from offscreen Metal and OpenGL ES renders. To run it from Terminal, substitute an installed simulator name if needed.
 
 ```sh
 xcodebuild test -project ShaderInitiation.xcodeproj -scheme ShaderInitiation \

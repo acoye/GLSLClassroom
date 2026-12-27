@@ -1,6 +1,6 @@
 import MetalKit
 
-// Matches Uniforms in Classroom.metal (48-byte stride).
+// Matches Uniforms in Classroom.h (48-byte stride).
 struct Uniforms {
   let vrms: SIMD4<Float>
   let resolution: SIMD2<Float>

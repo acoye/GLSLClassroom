@@ -27,14 +27,21 @@ enum Lesson: String, CaseIterable {
 private struct Classroom: View {
   @Environment(\.scenePhase) private var phase
   @State private var lesson = Lesson.solution5
+  @AppStorage("useMetal") private var useMetal = true
   @State private var audio = AudioPlayer()
   @State private var playing = false
   @State private var problem: String?
 
   var body: some View {
     ZStack {
-      ShaderView(lesson: lesson, audio: audio)
-        .ignoresSafeArea()
+      Group {
+        if useMetal {
+          ShaderView(lesson: lesson, audio: audio)
+        } else {
+          OpenGLView(lesson: lesson, audio: audio)
+        }
+      }
+      .ignoresSafeArea()
       VStack {
         HStack {
           Picker("Lesson", selection: $lesson) {
@@ -43,9 +50,17 @@ private struct Classroom: View {
             }
           }
           .pickerStyle(.menu)
-          Spacer()
+          Spacer(minLength: 0)
+          Picker("Renderer", selection: $useMetal) {
+            Text("Metal").tag(true)
+            Text("OpenGL ES").tag(false)
+          }
+          .pickerStyle(.menu)
+          .fixedSize()
+          Spacer(minLength: 0)
           Button(action: togglePlayback) {
             Label(playing ? "Stop" : "Play", systemImage: playing ? "stop.fill" : "play.fill")
+              .labelStyle(.iconOnly)
           }
         }
         .buttonStyle(.bordered)

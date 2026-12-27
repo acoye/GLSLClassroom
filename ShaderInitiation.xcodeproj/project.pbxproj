@@ -7,7 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1E8EDD118FFFEE7C480ADB3B /* Classroom.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0B92344FAD66E70EB81C6A07 /* Classroom.metal */; };
+		0F46FC508A3D1B74C2DEFBD4 /* EX_5.metal in Sources */ = {isa = PBXBuildFile; fileRef = 13A13D0AD4D96535A66E1866 /* EX_5.metal */; };
+		13D1C413F2D1451DA7C16CB0 /* Solution_4.metal in Sources */ = {isa = PBXBuildFile; fileRef = A93203EE22D209ED96A23EA9 /* Solution_4.metal */; };
+		2FD637CCCECAC8EE32173407 /* OpenGLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217F71EE92C51CF1502754C8 /* OpenGLTests.swift */; };
+		471CF05BF54AB786098448A0 /* Solution_6.metal in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A3E4454F5B368C14CBF11 /* Solution_6.metal */; };
+		482194BCEA3784AB20CC4E54 /* Solution_5.metal in Sources */ = {isa = PBXBuildFile; fileRef = 2F96CDCBF8B5E19835679F24 /* Solution_5.metal */; };
+		4FC6B8966626FA1304C6A8CD /* Solution_3.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0768EC75DD048F75D7B41125 /* Solution_3.metal */; };
+		587F9671947536FB0ABB27DA /* OpenGLRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55AEFBA0CEEB1B694B965B94 /* OpenGLRenderer.swift */; };
+		69CE074E3328EFE6FC68C0F0 /* EX_1.metal in Sources */ = {isa = PBXBuildFile; fileRef = 9F5817CCA9D6AE0204E37E6C /* EX_1.metal */; };
 		6F49C5E82CFEBBB8F021A103 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */; };
 		7A4BC4C31F719EBC0063FB97 /* bensound-acousticbreeze.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BD1F719EBC0063FB97 /* bensound-acousticbreeze.mp3 */; };
 		7A4BC4C41F719EBC0063FB97 /* bensound-buddy.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BE1F719EBC0063FB97 /* bensound-buddy.mp3 */; };
@@ -15,11 +22,20 @@
 		7A4BC4C61F719EBC0063FB97 /* bensound-dubstep.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C01F719EBC0063FB97 /* bensound-dubstep.mp3 */; };
 		7A4BC4C71F719EBC0063FB97 /* bensound-epic.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C11F719EBC0063FB97 /* bensound-epic.mp3 */; };
 		7A4BC4C81F719EBC0063FB97 /* bensound-funnysong.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C21F719EBC0063FB97 /* bensound-funnysong.mp3 */; };
+		7DA1C4C5D55D87555FE78FDA /* Solution_2.metal in Sources */ = {isa = PBXBuildFile; fileRef = 98BFB00D1B49D67C02A976AF /* Solution_2.metal */; };
+		7FEC084FDA38B40C1E46678D /* GLSL in Resources */ = {isa = PBXBuildFile; fileRef = 00D32E647AFA768EAE30B050 /* GLSL */; };
+		815C3E809479FB9CD14427CD /* EX_4.metal in Sources */ = {isa = PBXBuildFile; fileRef = B52E7C56DB13206238D41F26 /* EX_4.metal */; };
+		8FB56539A95D4485BC6F828C /* EX_2.metal in Sources */ = {isa = PBXBuildFile; fileRef = 93F3DD3B4F3E4E178A8429A1 /* EX_2.metal */; };
+		915E78D8A648F85BB8BD264A /* Fullscreen.metal in Sources */ = {isa = PBXBuildFile; fileRef = 3240BD68A1430524657DD879 /* Fullscreen.metal */; };
+		93C860D1FFD9C59E73E15D98 /* EX_6.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6421477FDE659B192AC40ECC /* EX_6.metal */; };
 		951C7E7DE77DCF48B93CE9F2 /* RendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */; };
+		A0D94654D60454116782E612 /* EX_3.metal in Sources */ = {isa = PBXBuildFile; fileRef = 4AB2C99D8F2235C0015B876E /* EX_3.metal */; };
 		A2E184F44F953E55C9446B2A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B30A9078A2FBBAB4157E927D /* Foundation.framework */; };
+		CFBD5179B36B454579BAC461 /* Solution_1.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0FB73F0D52737EF0293CFFEB /* Solution_1.metal */; };
 		D7FC62784416D7FB1B0D1074 /* FilteredData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F3A2ACC414644EBBCCDEFD /* FilteredData.swift */; };
 		D85DE0372358E2C9EC403E39 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7FADD4D4528E4818451C898 /* AudioPlayer.swift */; };
 		D879F0C339C7ACA37371943A /* ClassroomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */; };
+		E3C3CD8A5A0F6CAA24EC0BDC /* ShaderDemo.metal in Sources */ = {isa = PBXBuildFile; fileRef = 05329ECCE1AC4E4BD5CBD933 /* ShaderDemo.metal */; };
 		E854CE183B4B612887C6362F /* AudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114C21BED62108248FF154D9 /* AudioTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -34,10 +50,20 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0B92344FAD66E70EB81C6A07 /* Classroom.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Classroom.metal; sourceTree = "<group>"; };
+		00D32E647AFA768EAE30B050 /* GLSL */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = GLSL; sourceTree = "<group>"; };
+		05329ECCE1AC4E4BD5CBD933 /* ShaderDemo.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = ShaderDemo.metal; sourceTree = "<group>"; };
+		0768EC75DD048F75D7B41125 /* Solution_3.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_3.metal; sourceTree = "<group>"; };
+		0FB73F0D52737EF0293CFFEB /* Solution_1.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_1.metal; sourceTree = "<group>"; };
 		114C21BED62108248FF154D9 /* AudioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioTests.swift; sourceTree = "<group>"; };
+		13A13D0AD4D96535A66E1866 /* EX_5.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_5.metal; sourceTree = "<group>"; };
 		1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClassroomApp.swift; sourceTree = "<group>"; };
+		217F71EE92C51CF1502754C8 /* OpenGLTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenGLTests.swift; sourceTree = "<group>"; };
+		2F96CDCBF8B5E19835679F24 /* Solution_5.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_5.metal; sourceTree = "<group>"; };
+		3240BD68A1430524657DD879 /* Fullscreen.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Fullscreen.metal; sourceTree = "<group>"; };
+		4AB2C99D8F2235C0015B876E /* EX_3.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_3.metal; sourceTree = "<group>"; };
 		52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
+		55AEFBA0CEEB1B694B965B94 /* OpenGLRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenGLRenderer.swift; sourceTree = "<group>"; };
+		6421477FDE659B192AC40ECC /* EX_6.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_6.metal; sourceTree = "<group>"; };
 		7A172FE11F6E71DA00F68E9F /* ShaderInitiation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShaderInitiation.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A4BC4BD1F719EBC0063FB97 /* bensound-acousticbreeze.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-acousticbreeze.mp3"; sourceTree = "<group>"; };
 		7A4BC4BE1F719EBC0063FB97 /* bensound-buddy.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-buddy.mp3"; sourceTree = "<group>"; };
@@ -46,8 +72,15 @@
 		7A4BC4C11F719EBC0063FB97 /* bensound-epic.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-epic.mp3"; sourceTree = "<group>"; };
 		7A4BC4C21F719EBC0063FB97 /* bensound-funnysong.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-funnysong.mp3"; sourceTree = "<group>"; };
 		83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		8B7A3E4454F5B368C14CBF11 /* Solution_6.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_6.metal; sourceTree = "<group>"; };
+		93F3DD3B4F3E4E178A8429A1 /* EX_2.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_2.metal; sourceTree = "<group>"; };
 		98885E59D3FBB76490B56384 /* ShaderInitiationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShaderInitiationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		98BFB00D1B49D67C02A976AF /* Solution_2.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_2.metal; sourceTree = "<group>"; };
+		9F5817CCA9D6AE0204E37E6C /* EX_1.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_1.metal; sourceTree = "<group>"; };
+		A0886DEF8EFB8B4B32AA0700 /* Classroom.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Classroom.h; sourceTree = "<group>"; };
+		A93203EE22D209ED96A23EA9 /* Solution_4.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_4.metal; sourceTree = "<group>"; };
 		B30A9078A2FBBAB4157E927D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		B52E7C56DB13206238D41F26 /* EX_4.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_4.metal; sourceTree = "<group>"; };
 		C5F3A2ACC414644EBBCCDEFD /* FilteredData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FilteredData.swift; sourceTree = "<group>"; };
 		D7FADD4D4528E4818451C898 /* AudioPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -79,10 +112,43 @@
 			name = iOS;
 			sourceTree = "<group>";
 		};
+		3049C2B73462AAA511D7EA54 /* Solutions */ = {
+			isa = PBXGroup;
+			children = (
+				0FB73F0D52737EF0293CFFEB /* Solution_1.metal */,
+				98BFB00D1B49D67C02A976AF /* Solution_2.metal */,
+				0768EC75DD048F75D7B41125 /* Solution_3.metal */,
+				A93203EE22D209ED96A23EA9 /* Solution_4.metal */,
+				2F96CDCBF8B5E19835679F24 /* Solution_5.metal */,
+				8B7A3E4454F5B368C14CBF11 /* Solution_6.metal */,
+			);
+			name = Solutions;
+			path = Solutions;
+			sourceTree = "<group>";
+		};
+		48EFD72355A180A4C933B506 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				A0886DEF8EFB8B4B32AA0700 /* Classroom.h */,
+				9F5817CCA9D6AE0204E37E6C /* EX_1.metal */,
+				93F3DD3B4F3E4E178A8429A1 /* EX_2.metal */,
+				4AB2C99D8F2235C0015B876E /* EX_3.metal */,
+				B52E7C56DB13206238D41F26 /* EX_4.metal */,
+				13A13D0AD4D96535A66E1866 /* EX_5.metal */,
+				6421477FDE659B192AC40ECC /* EX_6.metal */,
+				3240BD68A1430524657DD879 /* Fullscreen.metal */,
+				3049C2B73462AAA511D7EA54 /* Solutions */,
+				E9E8B8A77F796F4696250846 /* extra */,
+			);
+			name = Metal;
+			path = Metal;
+			sourceTree = "<group>";
+		};
 		5330312D616A22388DBD0309 /* shaders */ = {
 			isa = PBXGroup;
 			children = (
-				0B92344FAD66E70EB81C6A07 /* Classroom.metal */,
+				00D32E647AFA768EAE30B050 /* GLSL */,
+				48EFD72355A180A4C933B506 /* Metal */,
 			);
 			name = shaders;
 			path = shaders;
@@ -125,6 +191,7 @@
 				83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */,
 				5787716B2BEF991FB4E651AC /* logic */,
 				5330312D616A22388DBD0309 /* shaders */,
+				55AEFBA0CEEB1B694B965B94 /* OpenGLRenderer.swift */,
 			);
 			path = ShaderInitiation;
 			sourceTree = "<group>";
@@ -150,11 +217,21 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		E9E8B8A77F796F4696250846 /* extra */ = {
+			isa = PBXGroup;
+			children = (
+				05329ECCE1AC4E4BD5CBD933 /* ShaderDemo.metal */,
+			);
+			name = extra;
+			path = extra;
+			sourceTree = "<group>";
+		};
 		EA4B177D0BCE70CB1092B819 /* ShaderInitiationTests */ = {
 			isa = PBXGroup;
 			children = (
 				114C21BED62108248FF154D9 /* AudioTests.swift */,
 				52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */,
+				217F71EE92C51CF1502754C8 /* OpenGLTests.swift */,
 			);
 			name = ShaderInitiationTests;
 			path = ShaderInitiationTests;
@@ -251,6 +328,7 @@
 				7A4BC4C71F719EBC0063FB97 /* bensound-epic.mp3 in Resources */,
 				7A4BC4C31F719EBC0063FB97 /* bensound-acousticbreeze.mp3 in Resources */,
 				7A4BC4C51F719EBC0063FB97 /* bensound-cute.mp3 in Resources */,
+				7FEC084FDA38B40C1E46678D /* GLSL in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +341,7 @@
 			files = (
 				E854CE183B4B612887C6362F /* AudioTests.swift in Sources */,
 				951C7E7DE77DCF48B93CE9F2 /* RendererTests.swift in Sources */,
+				2FD637CCCECAC8EE32173407 /* OpenGLTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,7 +353,21 @@
 				6F49C5E82CFEBBB8F021A103 /* Renderer.swift in Sources */,
 				D85DE0372358E2C9EC403E39 /* AudioPlayer.swift in Sources */,
 				D7FC62784416D7FB1B0D1074 /* FilteredData.swift in Sources */,
-				1E8EDD118FFFEE7C480ADB3B /* Classroom.metal in Sources */,
+				587F9671947536FB0ABB27DA /* OpenGLRenderer.swift in Sources */,
+				69CE074E3328EFE6FC68C0F0 /* EX_1.metal in Sources */,
+				8FB56539A95D4485BC6F828C /* EX_2.metal in Sources */,
+				A0D94654D60454116782E612 /* EX_3.metal in Sources */,
+				815C3E809479FB9CD14427CD /* EX_4.metal in Sources */,
+				0F46FC508A3D1B74C2DEFBD4 /* EX_5.metal in Sources */,
+				93C860D1FFD9C59E73E15D98 /* EX_6.metal in Sources */,
+				915E78D8A648F85BB8BD264A /* Fullscreen.metal in Sources */,
+				CFBD5179B36B454579BAC461 /* Solution_1.metal in Sources */,
+				7DA1C4C5D55D87555FE78FDA /* Solution_2.metal in Sources */,
+				4FC6B8966626FA1304C6A8CD /* Solution_3.metal in Sources */,
+				13D1C413F2D1451DA7C16CB0 /* Solution_4.metal in Sources */,
+				482194BCEA3784AB20CC4E54 /* Solution_5.metal in Sources */,
+				471CF05BF54AB786098448A0 /* Solution_6.metal in Sources */,
+				E3C3CD8A5A0F6CAA24EC0BDC /* ShaderDemo.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,8 +391,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiationTests;
-				SDKROOT = iphoneos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShaderInitiation.app/ShaderInitiation";
 			};
 			name = Debug;
@@ -347,6 +440,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xcc -DGLES_SILENCE_DEPRECATION";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -391,6 +485,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xcc -DGLES_SILENCE_DEPRECATION";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -440,8 +535,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiationTests;
-				SDKROOT = iphoneos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShaderInitiation.app/ShaderInitiation";
 				VALIDATE_PRODUCT = YES;
 			};
