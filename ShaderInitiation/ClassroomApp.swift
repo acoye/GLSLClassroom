@@ -1,0 +1,98 @@
+import MetalKit
+import SwiftUI
+
+@main
+struct ClassroomApp: App {
+  var body: some Scene {
+    WindowGroup {
+      Classroom()
+        .preferredColorScheme(.dark)
+    }
+  }
+}
+
+enum Lesson: String, CaseIterable {
+  case exercise1, exercise2, exercise3, exercise4, exercise5, exercise6
+  case solution1, solution2, solution3, solution4, solution5, solution6
+  case shaderDemo
+
+  var title: String {
+    switch self {
+    case .shaderDemo: "Bonus demo"
+    default: rawValue.dropLast().capitalized + " " + rawValue.suffix(1)
+    }
+  }
+}
+
+private struct Classroom: View {
+  @Environment(\.scenePhase) private var phase
+  @State private var lesson = Lesson.solution5
+  @State private var audio = AudioPlayer()
+  @State private var playing = false
+  @State private var problem: String?
+
+  var body: some View {
+    ZStack {
+      ShaderView(lesson: lesson, audio: audio)
+        .ignoresSafeArea()
+      VStack {
+        HStack {
+          Picker("Lesson", selection: $lesson) {
+            ForEach(Lesson.allCases, id: \.self) { item in
+              Text(item.title).tag(item)
+            }
+          }
+          .pickerStyle(.menu)
+          Spacer()
+          Button(action: togglePlayback) {
+            Label(playing ? "Stop" : "Play", systemImage: playing ? "stop.fill" : "play.fill")
+          }
+        }
+        .buttonStyle(.bordered)
+        .tint(.white)
+        .padding(8)
+        .background(.ultraThinMaterial, in: Capsule())
+        Spacer()
+        if lesson == .solution6 && !playing {
+          Text("Tap Play to animate the logo.")
+        }
+      }
+      .padding()
+    }
+    .onChange(of: phase) { phase in
+      if phase != .active && playing { togglePlayback() }
+    }
+    .alert("Playback failed", isPresented: .constant(problem != nil)) {
+      Button("OK") { problem = nil }
+    } message: {
+      Text(problem ?? "")
+    }
+  }
+
+  private func togglePlayback() {
+    do {
+      if playing {
+        audio.stop()
+      } else {
+        try audio.start()
+      }
+      playing.toggle()
+    } catch {
+      problem = error.localizedDescription
+    }
+  }
+}
+
+private struct ShaderView: UIViewRepresentable {
+  let lesson: Lesson
+  let audio: AudioPlayer
+
+  func makeUIView(context: Context) -> ClassroomView {
+    ClassroomView(frame: .zero, device: MTLCreateSystemDefaultDevice())
+  }
+
+  func updateUIView(_ view: ClassroomView, context: Context) {
+    view.audio = audio
+    view.select(lesson)
+  }
+}

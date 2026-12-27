@@ -7,80 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7A172FE51F6E71DA00F68E9F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A172FE41F6E71DA00F68E9F /* AppDelegate.swift */; };
-		7A172FE71F6E71DA00F68E9F /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A172FE61F6E71DA00F68E9F /* ViewController.swift */; };
-		7A172FEA1F6E71DA00F68E9F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7A172FE81F6E71DA00F68E9F /* Main.storyboard */; };
-		7A172FEC1F6E71DA00F68E9F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A172FEB1F6E71DA00F68E9F /* Assets.xcassets */; };
-		7A172FEF1F6E71DA00F68E9F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7A172FED1F6E71DA00F68E9F /* LaunchScreen.storyboard */; };
-		7A1730151F6E76E600F68E9F /* FastFloatVectorMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A17300E1F6E76E600F68E9F /* FastFloatVectorMath.swift */; };
-		7A1730161F6E76E600F68E9F /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A17300F1F6E76E600F68E9F /* Geometry.swift */; };
-		7A1730171F6E76E600F68E9F /* NoiseTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1730101F6E76E600F68E9F /* NoiseTexture.swift */; };
-		7A1730181F6E76E600F68E9F /* ShaderProgram.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1730111F6E76E600F68E9F /* ShaderProgram.swift */; };
-		7A1730191F6E76E600F68E9F /* TextureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1730121F6E76E600F68E9F /* TextureLoader.swift */; };
-		7A17301A1F6E76E600F68E9F /* Uniformizable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1730131F6E76E600F68E9F /* Uniformizable.swift */; };
-		7A17301C1F6E76FF00F68E9F /* FilteredData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A17301B1F6E76FF00F68E9F /* FilteredData.swift */; };
-		7A17301E1F6E7B8000F68E9F /* FFT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A17301D1F6E7B8000F68E9F /* FFT.swift */; };
+		1E8EDD118FFFEE7C480ADB3B /* Classroom.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0B92344FAD66E70EB81C6A07 /* Classroom.metal */; };
+		6F49C5E82CFEBBB8F021A103 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */; };
 		7A4BC4C31F719EBC0063FB97 /* bensound-acousticbreeze.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BD1F719EBC0063FB97 /* bensound-acousticbreeze.mp3 */; };
 		7A4BC4C41F719EBC0063FB97 /* bensound-buddy.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BE1F719EBC0063FB97 /* bensound-buddy.mp3 */; };
 		7A4BC4C51F719EBC0063FB97 /* bensound-cute.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BF1F719EBC0063FB97 /* bensound-cute.mp3 */; };
 		7A4BC4C61F719EBC0063FB97 /* bensound-dubstep.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C01F719EBC0063FB97 /* bensound-dubstep.mp3 */; };
 		7A4BC4C71F719EBC0063FB97 /* bensound-epic.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C11F719EBC0063FB97 /* bensound-epic.mp3 */; };
 		7A4BC4C81F719EBC0063FB97 /* bensound-funnysong.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4C21F719EBC0063FB97 /* bensound-funnysong.mp3 */; };
-		7AAA31721F74562000FFB69C /* EX_2.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31701F74562000FFB69C /* EX_2.fsh */; };
-		7AAA31731F74562000FFB69C /* EX_2.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31711F74562000FFB69C /* EX_2.vsh */; };
-		7AAA31761F74598600FFB69C /* EX_3.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31741F74598500FFB69C /* EX_3.fsh */; };
-		7AAA31771F74598600FFB69C /* EX_3.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31751F74598500FFB69C /* EX_3.vsh */; };
-		7AAA317A1F745D7900FFB69C /* EX_4.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31781F745D7900FFB69C /* EX_4.vsh */; };
-		7AAA317B1F745D7900FFB69C /* EX_4.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31791F745D7900FFB69C /* EX_4.fsh */; };
-		7AAA317E1F745F1400FFB69C /* EX_5.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA317C1F745F1400FFB69C /* EX_5.fsh */; };
-		7AAA317F1F745F1400FFB69C /* EX_5.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA317D1F745F1400FFB69C /* EX_5.vsh */; };
-		7AAA31821F74681000FFB69C /* EX_6.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31801F74681000FFB69C /* EX_6.fsh */; };
-		7AAA31831F74681000FFB69C /* EX_6.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7AAA31811F74681000FFB69C /* EX_6.vsh */; };
-		7ACBCECB1F74537D0072A86A /* EX_1.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7ACBCEC91F74537D0072A86A /* EX_1.fsh */; };
-		7ACBCECC1F74537D0072A86A /* EX_1.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7ACBCECA1F74537D0072A86A /* EX_1.vsh */; };
-		7ADDE9881F746EC1008DD859 /* ShaderDemo.fsh in Resources */ = {isa = PBXBuildFile; fileRef = 7ADDE9861F746EC1008DD859 /* ShaderDemo.fsh */; };
-		7ADDE9891F746EC1008DD859 /* ShaderDemo.vsh in Resources */ = {isa = PBXBuildFile; fileRef = 7ADDE9871F746EC1008DD859 /* ShaderDemo.vsh */; };
+		951C7E7DE77DCF48B93CE9F2 /* RendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */; };
+		A2E184F44F953E55C9446B2A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B30A9078A2FBBAB4157E927D /* Foundation.framework */; };
+		D7FC62784416D7FB1B0D1074 /* FilteredData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F3A2ACC414644EBBCCDEFD /* FilteredData.swift */; };
+		D85DE0372358E2C9EC403E39 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7FADD4D4528E4818451C898 /* AudioPlayer.swift */; };
+		D879F0C339C7ACA37371943A /* ClassroomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */; };
+		E854CE183B4B612887C6362F /* AudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114C21BED62108248FF154D9 /* AudioTests.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B636A8F72EFF594D686B4026 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A172FD91F6E71DA00F68E9F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A172FE01F6E71DA00F68E9F;
+			remoteInfo = ShaderInitiation;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0B92344FAD66E70EB81C6A07 /* Classroom.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Classroom.metal; sourceTree = "<group>"; };
+		114C21BED62108248FF154D9 /* AudioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioTests.swift; sourceTree = "<group>"; };
+		1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClassroomApp.swift; sourceTree = "<group>"; };
+		52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
 		7A172FE11F6E71DA00F68E9F /* ShaderInitiation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShaderInitiation.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7A172FE41F6E71DA00F68E9F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		7A172FE61F6E71DA00F68E9F /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		7A172FE91F6E71DA00F68E9F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		7A172FEB1F6E71DA00F68E9F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		7A172FEE1F6E71DA00F68E9F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		7A172FF01F6E71DA00F68E9F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		7A17300E1F6E76E600F68E9F /* FastFloatVectorMath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = FastFloatVectorMath.swift; path = logic/FastFloatVectorMath.swift; sourceTree = "<group>"; };
-		7A17300F1F6E76E600F68E9F /* Geometry.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Geometry.swift; path = logic/Geometry.swift; sourceTree = "<group>"; };
-		7A1730101F6E76E600F68E9F /* NoiseTexture.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = NoiseTexture.swift; path = logic/NoiseTexture.swift; sourceTree = "<group>"; };
-		7A1730111F6E76E600F68E9F /* ShaderProgram.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ShaderProgram.swift; path = logic/ShaderProgram.swift; sourceTree = "<group>"; };
-		7A1730121F6E76E600F68E9F /* TextureLoader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TextureLoader.swift; path = logic/TextureLoader.swift; sourceTree = "<group>"; };
-		7A1730131F6E76E600F68E9F /* Uniformizable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Uniformizable.swift; path = logic/Uniformizable.swift; sourceTree = "<group>"; };
-		7A17301B1F6E76FF00F68E9F /* FilteredData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = FilteredData.swift; path = logic/FilteredData.swift; sourceTree = "<group>"; };
-		7A17301D1F6E7B8000F68E9F /* FFT.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = FFT.swift; path = logic/FFT.swift; sourceTree = "<group>"; };
 		7A4BC4BD1F719EBC0063FB97 /* bensound-acousticbreeze.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-acousticbreeze.mp3"; sourceTree = "<group>"; };
 		7A4BC4BE1F719EBC0063FB97 /* bensound-buddy.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-buddy.mp3"; sourceTree = "<group>"; };
 		7A4BC4BF1F719EBC0063FB97 /* bensound-cute.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-cute.mp3"; sourceTree = "<group>"; };
 		7A4BC4C01F719EBC0063FB97 /* bensound-dubstep.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-dubstep.mp3"; sourceTree = "<group>"; };
 		7A4BC4C11F719EBC0063FB97 /* bensound-epic.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-epic.mp3"; sourceTree = "<group>"; };
 		7A4BC4C21F719EBC0063FB97 /* bensound-funnysong.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-funnysong.mp3"; sourceTree = "<group>"; };
-		7AAA31701F74562000FFB69C /* EX_2.fsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_2.fsh; path = shaders/EX_2.fsh; sourceTree = "<group>"; };
-		7AAA31711F74562000FFB69C /* EX_2.vsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_2.vsh; path = shaders/EX_2.vsh; sourceTree = "<group>"; };
-		7AAA31741F74598500FFB69C /* EX_3.fsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_3.fsh; path = shaders/EX_3.fsh; sourceTree = "<group>"; };
-		7AAA31751F74598500FFB69C /* EX_3.vsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_3.vsh; path = shaders/EX_3.vsh; sourceTree = "<group>"; };
-		7AAA31781F745D7900FFB69C /* EX_4.vsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_4.vsh; path = shaders/EX_4.vsh; sourceTree = "<group>"; };
-		7AAA31791F745D7900FFB69C /* EX_4.fsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_4.fsh; path = shaders/EX_4.fsh; sourceTree = "<group>"; };
-		7AAA317C1F745F1400FFB69C /* EX_5.fsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_5.fsh; path = shaders/EX_5.fsh; sourceTree = "<group>"; };
-		7AAA317D1F745F1400FFB69C /* EX_5.vsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_5.vsh; path = shaders/EX_5.vsh; sourceTree = "<group>"; };
-		7AAA31801F74681000FFB69C /* EX_6.fsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_6.fsh; path = shaders/EX_6.fsh; sourceTree = "<group>"; };
-		7AAA31811F74681000FFB69C /* EX_6.vsh */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; name = EX_6.vsh; path = shaders/EX_6.vsh; sourceTree = "<group>"; };
-		7ACBCEC91F74537D0072A86A /* EX_1.fsh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = EX_1.fsh; path = shaders/EX_1.fsh; sourceTree = "<group>"; };
-		7ACBCECA1F74537D0072A86A /* EX_1.vsh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = EX_1.vsh; path = shaders/EX_1.vsh; sourceTree = "<group>"; };
-		7ADDE9861F746EC1008DD859 /* ShaderDemo.fsh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = ShaderDemo.fsh; path = shaders/extra/ShaderDemo.fsh; sourceTree = "<group>"; };
-		7ADDE9871F746EC1008DD859 /* ShaderDemo.vsh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = ShaderDemo.vsh; path = shaders/extra/ShaderDemo.vsh; sourceTree = "<group>"; };
+		83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		98885E59D3FBB76490B56384 /* ShaderInitiationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShaderInitiationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B30A9078A2FBBAB4157E927D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		C5F3A2ACC414644EBBCCDEFD /* FilteredData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FilteredData.swift; sourceTree = "<group>"; };
+		D7FADD4D4528E4818451C898 /* AudioPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2F4BE0357EAB9B9039D8DDF8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2E184F44F953E55C9446B2A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7A172FDE1F6E71DA00F68E9F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -91,11 +71,40 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		180CDFAE02F75A6844CEECA2 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B30A9078A2FBBAB4157E927D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		5330312D616A22388DBD0309 /* shaders */ = {
+			isa = PBXGroup;
+			children = (
+				0B92344FAD66E70EB81C6A07 /* Classroom.metal */,
+			);
+			name = shaders;
+			path = shaders;
+			sourceTree = "<group>";
+		};
+		5787716B2BEF991FB4E651AC /* logic */ = {
+			isa = PBXGroup;
+			children = (
+				D7FADD4D4528E4818451C898 /* AudioPlayer.swift */,
+				C5F3A2ACC414644EBBCCDEFD /* FilteredData.swift */,
+			);
+			name = logic;
+			path = logic;
+			sourceTree = "<group>";
+		};
 		7A172FD81F6E71DA00F68E9F = {
 			isa = PBXGroup;
 			children = (
 				7A172FE31F6E71DA00F68E9F /* ShaderInitiation */,
 				7A172FE21F6E71DA00F68E9F /* Products */,
+				A2FAF0284CD442E67ABCFD86 /* Frameworks */,
+				EA4B177D0BCE70CB1092B819 /* ShaderInitiationTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -103,6 +112,7 @@
 			isa = PBXGroup;
 			children = (
 				7A172FE11F6E71DA00F68E9F /* ShaderInitiation.app */,
+				98885E59D3FBB76490B56384 /* ShaderInitiationTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -110,47 +120,13 @@
 		7A172FE31F6E71DA00F68E9F /* ShaderInitiation */ = {
 			isa = PBXGroup;
 			children = (
-				7A172FF81F6E72A100F68E9F /* shaders */,
-				7A172FF71F6E729500F68E9F /* logic */,
 				7A4BC4BC1F719EBC0063FB97 /* music */,
-				7A172FE41F6E71DA00F68E9F /* AppDelegate.swift */,
-				7A172FE61F6E71DA00F68E9F /* ViewController.swift */,
-				7A172FE81F6E71DA00F68E9F /* Main.storyboard */,
-				7A172FEB1F6E71DA00F68E9F /* Assets.xcassets */,
-				7A172FED1F6E71DA00F68E9F /* LaunchScreen.storyboard */,
-				7A172FF01F6E71DA00F68E9F /* Info.plist */,
+				1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */,
+				83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */,
+				5787716B2BEF991FB4E651AC /* logic */,
+				5330312D616A22388DBD0309 /* shaders */,
 			);
 			path = ShaderInitiation;
-			sourceTree = "<group>";
-		};
-		7A172FF71F6E729500F68E9F /* logic */ = {
-			isa = PBXGroup;
-			children = (
-				7A17300E1F6E76E600F68E9F /* FastFloatVectorMath.swift */,
-				7A17300F1F6E76E600F68E9F /* Geometry.swift */,
-				7A1730101F6E76E600F68E9F /* NoiseTexture.swift */,
-				7A1730111F6E76E600F68E9F /* ShaderProgram.swift */,
-				7A1730121F6E76E600F68E9F /* TextureLoader.swift */,
-				7A1730131F6E76E600F68E9F /* Uniformizable.swift */,
-				7A17301B1F6E76FF00F68E9F /* FilteredData.swift */,
-				7A17301D1F6E7B8000F68E9F /* FFT.swift */,
-			);
-			name = logic;
-			sourceTree = "<group>";
-		};
-		7A172FF81F6E72A100F68E9F /* shaders */ = {
-			isa = PBXGroup;
-			children = (
-				7ACBCEC91F74537D0072A86A /* EX_1.fsh */,
-				7AAA31701F74562000FFB69C /* EX_2.fsh */,
-				7AAA31741F74598500FFB69C /* EX_3.fsh */,
-				7AAA31791F745D7900FFB69C /* EX_4.fsh */,
-				7AAA317C1F745F1400FFB69C /* EX_5.fsh */,
-				7AAA31801F74681000FFB69C /* EX_6.fsh */,
-				7ADDE98C1F747649008DD859 /* vertex */,
-				7ADDE98B1F746EE8008DD859 /* extra */,
-			);
-			name = shaders;
 			sourceTree = "<group>";
 		};
 		7A4BC4BC1F719EBC0063FB97 /* music */ = {
@@ -166,26 +142,22 @@
 			path = music;
 			sourceTree = "<group>";
 		};
-		7ADDE98B1F746EE8008DD859 /* extra */ = {
+		A2FAF0284CD442E67ABCFD86 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				7ADDE9861F746EC1008DD859 /* ShaderDemo.fsh */,
-				7ADDE9871F746EC1008DD859 /* ShaderDemo.vsh */,
+				180CDFAE02F75A6844CEECA2 /* iOS */,
 			);
-			name = extra;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		7ADDE98C1F747649008DD859 /* vertex */ = {
+		EA4B177D0BCE70CB1092B819 /* ShaderInitiationTests */ = {
 			isa = PBXGroup;
 			children = (
-				7ACBCECA1F74537D0072A86A /* EX_1.vsh */,
-				7AAA31711F74562000FFB69C /* EX_2.vsh */,
-				7AAA31751F74598500FFB69C /* EX_3.vsh */,
-				7AAA31781F745D7900FFB69C /* EX_4.vsh */,
-				7AAA317D1F745F1400FFB69C /* EX_5.vsh */,
-				7AAA31811F74681000FFB69C /* EX_6.vsh */,
+				114C21BED62108248FF154D9 /* AudioTests.swift */,
+				52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */,
 			);
-			name = vertex;
+			name = ShaderInitiationTests;
+			path = ShaderInitiationTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -207,6 +179,24 @@
 			productName = ShaderInitiation;
 			productReference = 7A172FE11F6E71DA00F68E9F /* ShaderInitiation.app */;
 			productType = "com.apple.product-type.application";
+		};
+		EBB12974F148D914DF774097 /* ShaderInitiationTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2ECD432A458B5D2610182992 /* Build configuration list for PBXNativeTarget "ShaderInitiationTests" */;
+			buildPhases = (
+				57513B337DA84D97B95C4099 /* Sources */,
+				2F4BE0357EAB9B9039D8DDF8 /* Frameworks */,
+				4721CC7ADA6F227F8FF5B3EE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				90BE9DD784CE1E38D76A0264 /* PBXTargetDependency */,
+			);
+			name = ShaderInitiationTests;
+			productName = ShaderInitiationTests;
+			productReference = 98885E59D3FBB76490B56384 /* ShaderInitiationTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -238,37 +228,28 @@
 			projectRoot = "";
 			targets = (
 				7A172FE01F6E71DA00F68E9F /* ShaderInitiation */,
+				EBB12974F148D914DF774097 /* ShaderInitiationTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4721CC7ADA6F227F8FF5B3EE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7A172FDF1F6E71DA00F68E9F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A172FEF1F6E71DA00F68E9F /* LaunchScreen.storyboard in Resources */,
-				7A172FEC1F6E71DA00F68E9F /* Assets.xcassets in Resources */,
-				7ADDE9891F746EC1008DD859 /* ShaderDemo.vsh in Resources */,
-				7AAA31731F74562000FFB69C /* EX_2.vsh in Resources */,
-				7AAA317F1F745F1400FFB69C /* EX_5.vsh in Resources */,
 				7A4BC4C61F719EBC0063FB97 /* bensound-dubstep.mp3 in Resources */,
 				7A4BC4C81F719EBC0063FB97 /* bensound-funnysong.mp3 in Resources */,
-				7ACBCECB1F74537D0072A86A /* EX_1.fsh in Resources */,
-				7AAA31721F74562000FFB69C /* EX_2.fsh in Resources */,
-				7AAA317A1F745D7900FFB69C /* EX_4.vsh in Resources */,
-				7AAA31821F74681000FFB69C /* EX_6.fsh in Resources */,
-				7AAA31771F74598600FFB69C /* EX_3.vsh in Resources */,
-				7A172FEA1F6E71DA00F68E9F /* Main.storyboard in Resources */,
 				7A4BC4C41F719EBC0063FB97 /* bensound-buddy.mp3 in Resources */,
-				7ADDE9881F746EC1008DD859 /* ShaderDemo.fsh in Resources */,
-				7AAA31831F74681000FFB69C /* EX_6.vsh in Resources */,
-				7AAA317B1F745D7900FFB69C /* EX_4.fsh in Resources */,
 				7A4BC4C71F719EBC0063FB97 /* bensound-epic.mp3 in Resources */,
-				7AAA31761F74598600FFB69C /* EX_3.fsh in Resources */,
-				7AAA317E1F745F1400FFB69C /* EX_5.fsh in Resources */,
 				7A4BC4C31F719EBC0063FB97 /* bensound-acousticbreeze.mp3 in Resources */,
-				7ACBCECC1F74537D0072A86A /* EX_1.vsh in Resources */,
 				7A4BC4C51F719EBC0063FB97 /* bensound-cute.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -276,45 +257,53 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		57513B337DA84D97B95C4099 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E854CE183B4B612887C6362F /* AudioTests.swift in Sources */,
+				951C7E7DE77DCF48B93CE9F2 /* RendererTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7A172FDD1F6E71DA00F68E9F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A17301A1F6E76E600F68E9F /* Uniformizable.swift in Sources */,
-				7A1730171F6E76E600F68E9F /* NoiseTexture.swift in Sources */,
-				7A17301C1F6E76FF00F68E9F /* FilteredData.swift in Sources */,
-				7A172FE71F6E71DA00F68E9F /* ViewController.swift in Sources */,
-				7A1730151F6E76E600F68E9F /* FastFloatVectorMath.swift in Sources */,
-				7A172FE51F6E71DA00F68E9F /* AppDelegate.swift in Sources */,
-				7A1730181F6E76E600F68E9F /* ShaderProgram.swift in Sources */,
-				7A1730191F6E76E600F68E9F /* TextureLoader.swift in Sources */,
-				7A17301E1F6E7B8000F68E9F /* FFT.swift in Sources */,
-				7A1730161F6E76E600F68E9F /* Geometry.swift in Sources */,
+				D879F0C339C7ACA37371943A /* ClassroomApp.swift in Sources */,
+				6F49C5E82CFEBBB8F021A103 /* Renderer.swift in Sources */,
+				D85DE0372358E2C9EC403E39 /* AudioPlayer.swift in Sources */,
+				D7FC62784416D7FB1B0D1074 /* FilteredData.swift in Sources */,
+				1E8EDD118FFFEE7C480ADB3B /* Classroom.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		7A172FE81F6E71DA00F68E9F /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				7A172FE91F6E71DA00F68E9F /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
+/* Begin PBXTargetDependency section */
+		90BE9DD784CE1E38D76A0264 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ShaderInitiation;
+			target = 7A172FE01F6E71DA00F68E9F /* ShaderInitiation */;
+			targetProxy = B636A8F72EFF594D686B4026 /* PBXContainerItemProxy */;
 		};
-		7A172FED1F6E71DA00F68E9F /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				7A172FEE1F6E71DA00F68E9F /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		55287D00ABE77198FA180AE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiationTests;
+				SDKROOT = iphoneos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShaderInitiation.app/ShaderInitiation";
+			};
+			name = Debug;
+		};
 		7A172FF11F6E71DA00F68E9F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -337,7 +326,6 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -356,12 +344,13 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -388,7 +377,6 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -401,10 +389,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
@@ -413,30 +403,62 @@
 		7A172FF41F6E71DA00F68E9F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = ShaderInitiation/Info.plist;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiation;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 3.0;
 			};
 			name = Debug;
 		};
 		7A172FF51F6E71DA00F68E9F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = ShaderInitiation/Info.plist;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiation;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 3.0;
+			};
+			name = Release;
+		};
+		8F8EE0066C1BB3E5C81B3906 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = adrien.coye.ShaderInitiationTests;
+				SDKROOT = iphoneos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShaderInitiation.app/ShaderInitiation";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		2ECD432A458B5D2610182992 /* Build configuration list for PBXNativeTarget "ShaderInitiationTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F8EE0066C1BB3E5C81B3906 /* Release */,
+				55287D00ABE77198FA180AE7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7A172FDC1F6E71DA00F68E9F /* Build configuration list for PBXProject "ShaderInitiation" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -1,59 +1,32 @@
-//
-//  FilteredData.swift
-//  ShaderInitiation
-//
-//  Created by adrien on 9/17/17.
-//  Copyright © 2017 Adrien Coye de Brunélis. All rights reserved.
-//
+import Foundation
 
-import GLKit
+struct AudioSnapshot: Sendable, Equatable {
+  let vrms: SIMD4<Float>
+  let rms: Float
+  let beat: Float
 
-class FilteredData {
+  static let silence = AudioSnapshot(vrms: .zero, rms: 0, beat: 0)
+}
 
-    var data: vFloat
-    private let lowPassFilterRatio: Float
-    private let maxRMSHistorySize = 64
-    private var history: vFloat
-    
-    var historyVectorSmooth: GLKVector4 {
-        get {
-            return GLKVector4Make(history[0...3].quickMean(),
-                                  history[4...7].quickMean(),
-                                  history[8...11].quickMean(),
-                                  history[12...15].quickMean())
-        }
+struct FilteredData {
+  private var history = Array(repeating: Float.zero, count: 16)
+  private var previousLevel: Float = 0
+
+  mutating func update(decibels: Float) -> AudioSnapshot {
+    // AVAudioPlayer reports silence at -160 dBFS. Convert to linear amplitude.
+    let level: Float = decibels <= -160 ? 0 : pow(10, min(decibels, 0) / 20)
+    let beat = abs(level - previousLevel)
+    previousLevel = level
+
+    let rms = history[0] * 0.8 + level * 0.2
+    history.removeLast()
+    history.insert(rms, at: 0)
+
+    // The shader reads four groups of four frames, newest first.
+    func mean(from start: Int) -> Float {
+      history[start..<(start + 4)].reduce(0, +) / 4
     }
-    
-    init(lowPassFilterRatio: Float) {
-        data = vFloat()
-        history = vFloat(repeating: 0.0, count: maxRMSHistorySize)
-        self.lowPassFilterRatio = lowPassFilterRatio
-    }
-    
-    func lastRMS() -> Float {
-        return history[0]
-    }
-    
-    func batchUpdate (input: vFloat) {
-        
-        // fastpath
-        switch self.lowPassFilterRatio {
-        case 0.0:
-            self.data = vFloat(repeating: 0.0, count: input.count)
-        case 1.0:
-            self.data = input
-        default:
-            self.data = input.quickWeightedIncrementalAveraging(weight: self.lowPassFilterRatio, previousData: self.data)
-        }
-        
-        computeRMS()
-    }
-    
-    private func computeRMS() {
-        let rms = data.quickMean()
-        history.insert(rms, at: 0)
-        while history.count >= maxRMSHistorySize {
-            history.removeLast()
-        }
-    }
+    let vrms = SIMD4(mean(from: 0), mean(from: 4), mean(from: 8), mean(from: 12))
+    return AudioSnapshot(vrms: vrms, rms: rms, beat: beat)
+  }
 }
