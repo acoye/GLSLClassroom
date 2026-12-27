@@ -1,3 +1,10 @@
+//
+//  EX_5.fsh
+//  ShaderInitiation
+//
+//  Original GLSL solution by Adrien Coye de Brunélis (2017).
+//
+
 #ifdef GL_ES
 precision highp float;
 #endif

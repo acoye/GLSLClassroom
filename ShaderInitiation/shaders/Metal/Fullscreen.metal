@@ -1,3 +1,10 @@
+//
+//  Fullscreen.metal
+//  ShaderInitiation
+//
+//  Full-screen triangle for Adrien Coye de Brunélis’s shader classroom.
+//
+
 #include <metal_stdlib>
 using namespace metal;
 

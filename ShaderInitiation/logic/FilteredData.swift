@@ -1,3 +1,11 @@
+//
+//  FilteredData.swift
+//  ShaderInitiation
+//
+//  Created by adrien on 9/17/17.
+//  Copyright © 2017 Adrien Coye de Brunélis. All rights reserved.
+//
+
 import Foundation
 
 struct AudioSnapshot: Sendable, Equatable {

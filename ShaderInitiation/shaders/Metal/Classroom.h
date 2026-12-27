@@ -1,3 +1,11 @@
+//
+//  Classroom.h
+//  ShaderInitiation
+//
+//  Shared helpers adapted from Adrien Coye de Brunélis’s GLSL exercises (2017).
+//  Rectangle masking follows The Book of Shaders, https://thebookofshaders.com/07/
+//
+
 #pragma once
 
 #include <metal_stdlib>

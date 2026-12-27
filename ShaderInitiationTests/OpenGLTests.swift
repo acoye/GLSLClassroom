@@ -1,3 +1,10 @@
+//
+//  OpenGLTests.swift
+//  ShaderInitiationTests
+//
+//  Tests for Adrien Coye de Brunélis’s shader classroom.
+//
+
 import OpenGLES
 import Testing
 

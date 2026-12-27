@@ -1,3 +1,12 @@
+//
+//  AudioPlayer.swift
+//  ShaderInitiation
+//
+//  Original playback code in ViewController.swift
+//  Created by adrien on 9/17/17.
+//  Copyright © 2017 Adrien Coye de Brunelis. All rights reserved.
+//
+
 import AVFoundation
 
 @MainActor

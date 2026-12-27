@@ -15,6 +15,10 @@ Use Xcode 16 or newer with Swift 6, the Metal toolchain and a Metal-capable iPho
 
 The [original slides](Slides/) cover GLSL and OpenGL ES. Both renderers draw one full-screen triangle and share audio metering. Xcode builds the Metal files into the default library. The OpenGL ES 2 renderer loads the selected vertex and fragment files from the app bundle and reports compiler errors on screen. Apple deprecated OpenGL ES in iOS 12. This path is included for teaching on runtimes that still support it.
 
+## Audio levels
+
+The [original FFT](https://github.com/acoye/GLSLClassroom/blob/faa65c4a15dcf3dec8634fa21b9b6bd1687412bd/ShaderInitiation/logic/FFT.swift) used Accelerate/vDSP. Changes in the first 32 bins drove the beat uniform, while a smoothed mean across the spectrum drove the logo. The current [audio player](ShaderInitiation/logic/AudioPlayer.swift) reads the first channel’s overall level from AVFoundation. Both renderers use that level for the logo and its frame-to-frame change for the beat uniform. The meter provides no frequency bins, so the animation responds differently.
+
 ## Tests
 
 Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks audio metering, loads every lesson in both renderers and reads pixels from offscreen Metal and OpenGL ES renders. To run it from Terminal, substitute an installed simulator name if needed.

@@ -1,3 +1,10 @@
+//
+//  EX_4.metal
+//  ShaderInitiation
+//
+//  Original GLSL source at GLSL/EX_4.fsh by Adrien Coye de Brunélis (2017).
+//
+
 #include "Classroom.h"
 
 fragment float4 exercise4(float4 position [[position]], constant Uniforms &u [[buffer(0)]]) {

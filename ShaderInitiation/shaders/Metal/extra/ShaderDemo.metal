@@ -1,6 +1,12 @@
-#include "../Classroom.h"
+//
+//  ShaderDemo.metal
+//  ShaderInitiation
+//
+//  Metal port of the original GLSL ShaderDemo.fsh
+//  Created by Adrien Coye de Brunélis on 30/01/17.
+//
 
-// Adapted from Adrien Coye de Brunélis's ShaderDemo
+#include "../Classroom.h"
 
 float3 hsvToRGB(float3 hsv) {
     float3 offsets = float3(0, 2.0 / 3.0, 1.0 / 3.0);

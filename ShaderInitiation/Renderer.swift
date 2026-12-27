@@ -1,3 +1,12 @@
+//
+//  Renderer.swift
+//  ShaderInitiation
+//
+//  Metal port of the classroom renderer in ViewController.swift
+//  Created by adrien on 9/17/17.
+//  Copyright © 2017 Adrien Coye de Brunelis. All rights reserved.
+//
+
 import MetalKit
 
 // Matches Uniforms in Classroom.h (48-byte stride).

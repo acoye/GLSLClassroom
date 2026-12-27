@@ -1,3 +1,18 @@
+//
+//  OpenGLRenderer.swift
+//  ShaderInitiation
+//
+//  Original ViewController.swift
+//  Created by adrien on 9/17/17.
+//  Copyright © 2017 Adrien Coye de Brunelis. All rights reserved.
+//
+//  Original Knitstagram shader loader and geometry by Arthur Guibert.
+//  Copyright © 2017 Arthur Guibert. All rights reserved.
+//
+//  Original Knitstagram uniform handling by Adrien Coye de Brunélis.
+//  Copyright © 2017 Adrien Coye de Brunélis. All rights reserved.
+//
+
 import GLKit
 import SwiftUI
 

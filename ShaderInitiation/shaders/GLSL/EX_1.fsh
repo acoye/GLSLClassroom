@@ -1,3 +1,10 @@
+//
+//  EX_1.fsh
+//  ShaderInitiation
+//
+//  Original GLSL exercise by Adrien Coye de Brunélis (2017).
+//
+
 #ifdef GL_ES
 precision highp float;
 #endif
