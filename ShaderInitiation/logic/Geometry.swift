@@ -6,35 +6,30 @@
 //  Copyright © 2017 Arthur Guibert. All rights reserved.
 //
 
-import GLKit
+import OpenGLES
 
-struct TextureSize {
-    var width: Int = 0
-    var height: Int = 0
-}
+enum Geometry {
+  // A full-screen triangle with interleaved clip positions and top-left UVs.
+  private static let vertices: [GLfloat] = [
+    -1, -1, 0, 1,
+    3, -1, 2, 1,
+    -1, 3, 0, -1,
+  ]
 
-struct SquareObject {
-    let vertex: [GLfloat] = [
-        -1, -1,
-        1, -1,
-        1, 1,
-        -1, 1,
-        ]
-    
-    let coord: [GLfloat]
-    
-    let index: [GLint] = [
-        0, 1, 2,
-        2, 3, 0
-    ]
-    
-    init(size: TextureSize) {
-        coord = [
-            GLfloat(size.height) / GLfloat(size.width), 1.0,
-            GLfloat(size.height) / GLfloat(size.width), 0.0,
-            0.0, 0.0,
-            0.0, 1.0,
-        ]
+  @MainActor
+  static func draw() {
+    vertices.withUnsafeBytes { bytes in
+      let stride = GLsizei(4 * MemoryLayout<GLfloat>.stride)
+      glBindBuffer(GLenum(GL_ARRAY_BUFFER), 0)
+      glEnableVertexAttribArray(0)
+      glEnableVertexAttribArray(1)
+      glVertexAttribPointer(0, 2, GLenum(GL_FLOAT), GLboolean(GL_FALSE), stride, bytes.baseAddress)
+      glVertexAttribPointer(
+        1, 2, GLenum(GL_FLOAT), GLboolean(GL_FALSE), stride,
+        bytes.baseAddress?.advanced(by: 2 * MemoryLayout<GLfloat>.stride))
+      glDrawArrays(GLenum(GL_TRIANGLES), 0, 3)
+      glDisableVertexAttribArray(0)
+      glDisableVertexAttribArray(1)
     }
+  }
 }
-

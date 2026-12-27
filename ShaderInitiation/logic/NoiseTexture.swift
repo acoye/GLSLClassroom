@@ -6,16 +6,17 @@
 //  Copyright © 2017 Knitstagram SA. All rights reserved.
 //
 
-import GLKit
+import Foundation
 
-final class NoiseTexture {
-    class func create(size: Int, slot: GLenum) {
-        var noise = vFloat()
-        
-        for _ in 0..<size*size {
-            noise.append((Float)(arc4random() & 255) / 255.0);
-        }
-        
-        TextureLoader.load(data: noise, width: size, height: size, slot: slot)
+enum NoiseTexture {
+  static let size = 256
+
+  // Keep the pattern stable when switching lessons.
+  static let pixels: [UInt32] = {
+    var bytes = [UInt8](repeating: 0, count: size * size)
+    bytes.withUnsafeMutableBytes { buffer in
+      if let address = buffer.baseAddress { arc4random_buf(address, buffer.count) }
     }
+    return bytes.map { UInt32($0) * 0x0101_0101 }
+  }()
 }

@@ -6,48 +6,56 @@
 //  Copyright © 2017 Arthur Guibert. All rights reserved.
 //
 
-import GLKit
+import OpenGLES
 
-final class TextureLoader {
-    
-    class func load(name: String, slot: GLenum) {
-        glActiveTexture(slot)
-        if let path = Bundle.main.path(forResource: name, ofType: "png") {
-            if let extra = try? GLKTextureLoader.texture(withContentsOfFile: path, options: nil) {
-                glBindTexture(extra.target, extra.name);
-                glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_S), GLfloat(GL_REPEAT));
-                glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_T), GLfloat(GL_REPEAT));
-            }
-        }
-    }
-    
-    class func load(data: [Float], slot: GLenum) {
-        TextureLoader.load(data: data, width: Int(data.count), height: 1, slot: slot)
-    }
-    
-    class func load(data: [Float], width: Int, height: Int, slot: GLenum) {
-        var texture: GLuint = 0
-        var raw: [GLubyte] = []
-        
-        for i in 0..<data.count {
-            let value = GLubyte( max(min(data[i] * 255.0, Float(UInt8.max)), Float(UInt8.min)) )
-            raw.append(value) // R
-            raw.append(value) // G
-            raw.append(value) // B
-            raw.append(value) // A
-        }
-        
-        glActiveTexture(slot)
-        
-        glGenTextures(1, &texture)
-        glBindTexture(GLenum(GL_TEXTURE_2D), texture);
-        
-        glTexParameteri(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_S), GL_REPEAT);
-        glTexParameteri(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_T), GL_REPEAT);
-        
-        glTexParameteri(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_MAG_FILTER), GL_LINEAR);
-        glTexParameteri(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_MIN_FILTER), GL_LINEAR);
-        glTexImage2D(GLenum(GL_TEXTURE_2D), 0, GL_RGBA, GLsizei(width), GLsizei(height), 0, GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), raw);
-        
-    }
+// One GL texture per active sampler. Load a full image once and update the
+// spectrum in place so the render loop never allocates new texture names.
+@MainActor
+struct TextureLoader {
+  private let id: GLuint
+  private let location: GLint
+  private let unit: GLint
+
+  init?(
+    program: GLuint, sampler: String, unit: GLint, width: Int, pixels: @autoclosure () -> [UInt32]
+  ) {
+    location = glGetUniformLocation(program, sampler)
+    guard location >= 0 else { return nil }
+
+    self.unit = unit
+    var texture: GLuint = 0
+    glGenTextures(1, &texture)
+    id = texture
+    glActiveTexture(GLenum(GL_TEXTURE0) + GLenum(unit))
+    let target = GLenum(GL_TEXTURE_2D)
+    glBindTexture(target, id)
+    glTexParameteri(target, GLenum(GL_TEXTURE_WRAP_S), GL_REPEAT)
+    glTexParameteri(target, GLenum(GL_TEXTURE_WRAP_T), GL_REPEAT)
+    glTexParameteri(target, GLenum(GL_TEXTURE_MIN_FILTER), GL_LINEAR)
+    glTexParameteri(target, GLenum(GL_TEXTURE_MAG_FILTER), GL_LINEAR)
+
+    let image = pixels()
+    glTexImage2D(
+      target, 0, GL_RGBA, GLsizei(width), GLsizei(image.count / width), 0,
+      GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), image)
+  }
+
+  func bind() {
+    glActiveTexture(GLenum(GL_TEXTURE0) + GLenum(unit))
+    glBindTexture(GLenum(GL_TEXTURE_2D), id)
+    glUniform1i(location, unit)
+  }
+
+  func bindSpectrum(_ bins: [Float]) {
+    bind()
+    let pixels = SpectrumTexture.pixels(bins)
+    glTexSubImage2D(
+      GLenum(GL_TEXTURE_2D), 0, 0, 0, GLsizei(SpectrumTexture.width), 1,
+      GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), pixels)
+  }
+
+  func delete() {
+    var texture = id
+    glDeleteTextures(1, &texture)
+  }
 }
