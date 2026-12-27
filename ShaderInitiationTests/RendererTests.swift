@@ -58,23 +58,29 @@ struct RendererTests {
   private func render(_ lesson: Lesson, audio: AudioSnapshot = .silence) throws -> [UInt32] {
     let device = try #require(MTLCreateSystemDefaultDevice())
     let renderer = try Renderer(device: device, lesson: lesson)
-    let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-      pixelFormat: .bgra8Unorm, width: 512, height: 256, mipmapped: false)
-    descriptor.usage = .renderTarget
-    descriptor.storageMode = .shared
-    let target = try #require(device.makeTexture(descriptor: descriptor))
-    let pass = MTLRenderPassDescriptor()
-    pass.colorAttachments[0].texture = target
-    pass.colorAttachments[0].storeAction = .store
-    let uniforms = Uniforms(size: CGSize(width: 512, height: 256), time: 0, audio: audio)
-    let buffer = try #require(renderer.encode(pass: pass, uniforms: uniforms))
-    buffer.commit()
-    buffer.waitUntilCompleted()
-    try #require(buffer.status == .completed)
-
-    var pixels = [UInt32](repeating: 0, count: 512 * 256)
-    target.getBytes(
-      &pixels, bytesPerRow: 512 * 4, from: MTLRegionMake2D(0, 0, 512, 256), mipmapLevel: 0)
-    return pixels
+    return try renderMetal(renderer, audio: audio)
   }
+}
+
+func renderMetal(_ renderer: Renderer, audio: AudioSnapshot) throws -> [UInt32] {
+  let device = renderer.queue.device
+  let descriptor = MTLTextureDescriptor.texture2DDescriptor(
+    pixelFormat: .bgra8Unorm, width: 512, height: 256, mipmapped: false)
+  descriptor.usage = .renderTarget
+  descriptor.storageMode = .shared
+  let target = try #require(device.makeTexture(descriptor: descriptor))
+  let pass = MTLRenderPassDescriptor()
+  pass.colorAttachments[0].texture = target
+  pass.colorAttachments[0].storeAction = .store
+  let uniforms = Uniforms(size: CGSize(width: 512, height: 256), time: 0, audio: audio)
+  let buffer = try #require(
+    renderer.encode(pass: pass, uniforms: uniforms, spectrum: audio.spectrum))
+  buffer.commit()
+  buffer.waitUntilCompleted()
+  try #require(buffer.status == .completed)
+
+  var pixels = [UInt32](repeating: 0, count: 512 * 256)
+  target.getBytes(
+    &pixels, bytesPerRow: 512 * 4, from: MTLRegionMake2D(0, 0, 512, 256), mipmapLevel: 0)
+  return pixels
 }

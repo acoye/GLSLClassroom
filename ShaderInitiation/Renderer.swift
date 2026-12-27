@@ -32,6 +32,7 @@ struct Uniforms {
 struct Renderer {
   let queue: MTLCommandQueue
   let pipeline: MTLRenderPipelineState
+  private let textures: MetalTextureLoader
 
   init(device: MTLDevice, lesson: Lesson) throws {
     guard let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary(),
@@ -43,17 +44,27 @@ struct Renderer {
     descriptor.vertexFunction = vertex
     descriptor.fragmentFunction = fragment
     descriptor.colorAttachments[0].pixelFormat = .bgra8Unorm
-    pipeline = try device.makeRenderPipelineState(descriptor: descriptor)
+    var reflection: MTLRenderPipelineReflection?
+    pipeline = try device.makeRenderPipelineState(
+      descriptor: descriptor, options: .bindingInfo, reflection: &reflection)
+    guard let reflection else { throw RenderError.unavailable }
+    textures = try MetalTextureLoader(device: device, bindings: reflection.fragmentBindings)
     self.queue = queue
   }
 
-  func encode(pass: MTLRenderPassDescriptor, uniforms: Uniforms) -> MTLCommandBuffer? {
+  func encode(pass: MTLRenderPassDescriptor, uniforms: Uniforms, spectrum: [Float] = [])
+    -> MTLCommandBuffer?
+  {
     guard let buffer = queue.makeCommandBuffer(),
       let encoder = buffer.makeRenderCommandEncoder(descriptor: pass)
     else { return nil }
 
     var frame = uniforms
     encoder.setRenderPipelineState(pipeline)
+    guard textures.bind(spectrum, encoder: encoder, buffer: buffer) else {
+      encoder.endEncoding()
+      return nil
+    }
     encoder.setFragmentBytes(&frame, length: MemoryLayout<Uniforms>.stride, index: 0)
     encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
     encoder.endEncoding()
@@ -61,7 +72,7 @@ struct Renderer {
   }
 }
 
-private enum RenderError: LocalizedError {
+enum RenderError: LocalizedError {
   case unavailable
 
   var errorDescription: String? {
@@ -100,10 +111,12 @@ final class ClassroomView: MTKView {
   override func draw(_ rect: CGRect) {
     guard let renderer, let pass = currentRenderPassDescriptor, let drawable = currentDrawable
     else { return }
+    let snapshot = audio?.snapshot() ?? .silence
     let uniforms = Uniforms(
       size: drawableSize, time: Float(CACurrentMediaTime() - start),
-      audio: audio?.snapshot() ?? .silence)
-    guard let buffer = renderer.encode(pass: pass, uniforms: uniforms) else { return }
+      audio: snapshot)
+    guard let buffer = renderer.encode(pass: pass, uniforms: uniforms, spectrum: snapshot.spectrum)
+    else { return }
     buffer.present(drawable)
     buffer.commit()
   }

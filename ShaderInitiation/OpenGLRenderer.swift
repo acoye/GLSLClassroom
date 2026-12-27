@@ -111,6 +111,7 @@ struct GLProgram {
   init(lesson: Lesson) throws {
     let path: String
     switch lesson {
+    case .textures: path = "extra/Textures"
     case .shaderDemo: path = "extra/ShaderDemo"
     default:
       let folder = lesson.rawValue.hasPrefix("solution") ? "Solutions/" : ""
@@ -150,8 +151,8 @@ struct GLProgram {
         path + ": " + log.withUnsafeBufferPointer { String(cString: $0.baseAddress!) })
     }
     spectrumTexture = TextureLoader(
-      program: id, sampler: "u_texture", unit: 0, width: TextureLoader.spectrumWidth,
-      pixels: TextureLoader.silence)
+      program: id, sampler: "u_texture", unit: 0, width: SpectrumTexture.width,
+      pixels: SpectrumTexture.silence)
     noiseTexture = TextureLoader(
       program: id, sampler: "u_noise", unit: 1, width: NoiseTexture.size,
       pixels: NoiseTexture.pixels)

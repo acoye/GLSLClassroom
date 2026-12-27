@@ -16,6 +16,8 @@ uniform float u_time;
 uniform float u_beat;
 uniform float u_rms;
 uniform float u_logoGain;
+uniform sampler2D u_texture;
+uniform sampler2D u_noise;
 
 const vec2 DZR_RECTANGLE = vec2(0.171, 0.0428);
 const float DZR_RECTANGLE_MARGIN = 0.0214;

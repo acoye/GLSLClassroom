@@ -7,7 +7,9 @@
 
 #include "Classroom.h"
 
-fragment float4 exercise6(float4 position [[position]], constant Uniforms &u [[buffer(0)]]) {
+fragment float4 exercise6(float4 position [[position]], constant Uniforms &u [[buffer(0)]],
+                         texture2d<float> u_texture [[texture(0)]],
+                         texture2d<float> u_noise [[texture(1)]]) {
     float2 point = centered(position.xy, u.resolution) - bottomRight;
     float3 color = float3(0);
     for (int column = 0; column < 5; ++column) {

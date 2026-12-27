@@ -11,7 +11,8 @@ Use Xcode 16 or newer with Swift 6, the Metal toolchain and a Metal-capable iPho
 1. Open `ShaderInitiation.xcodeproj`, select **ShaderInitiation**, choose a destination and press ⌘R.
 2. The app opens on **Solution 5**, the finished static logo. Pick **Solution 6** and tap **Play** to animate it with the bundled track. **Stop** resets the levels to silence.
 3. Switch between **Metal** and **OpenGL ES** at the top and **FFT** and **averagePower** at the bottom. You can change either while the track plays. The app starts with Metal and FFT and remembers both choices across rebuilds.
-4. Choose **Exercise 1** and follow the [workshop guide](RESOURCES.MD). Edit [EX_1.metal](ShaderInitiation/shaders/Metal/EX_1.metal) or [EX_1.fsh](ShaderInitiation/shaders/GLSL/EX_1.fsh), rebuild and select your exercise again.
+4. Choose **Textures** with **FFT** playing to see the spectrum over a noise pattern. Compare the [Metal](ShaderInitiation/shaders/Metal/extra/Textures.metal) and [GLSL](ShaderInitiation/shaders/GLSL/extra/Textures.fsh) versions. Switching to **averagePower** leaves just the noise.
+5. Choose **Exercise 1** and follow the [workshop guide](RESOURCES.MD). Edit [EX_1.metal](ShaderInitiation/shaders/Metal/EX_1.metal) or [EX_1.fsh](ShaderInitiation/shaders/GLSL/EX_1.fsh), rebuild and select your exercise again.
 
 The [original slides](Slides/) cover GLSL and OpenGL ES. Both renderers draw one full-screen triangle and share audio metering. Xcode builds the Metal files into the default library. The OpenGL ES 2 renderer loads the selected vertex and fragment files from the app bundle and reports compiler errors on screen. Apple deprecated OpenGL ES in iOS 12. This path is included for teaching on runtimes that still support it.
 
@@ -28,7 +29,7 @@ The FFT uses the [original classroom algorithm](https://github.com/acoye/GLSLCla
 
 ## Tests
 
-Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks frequency analysis, muted playback switching, all lesson pipelines, both logo gains and OpenGL texture sampling. To run it from Terminal, substitute an installed simulator name if needed.
+Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks frequency analysis, muted playback switching, all lesson pipelines and both logo gains. It also compares texture samples rendered by Metal and OpenGL ES. To run it from Terminal, substitute an installed simulator name if needed.
 
 ```sh
 xcodebuild test -project ShaderInitiation.xcodeproj -scheme ShaderInitiation \

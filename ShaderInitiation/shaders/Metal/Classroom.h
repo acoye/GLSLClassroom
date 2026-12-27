@@ -11,6 +11,9 @@
 #include <metal_stdlib>
 using namespace metal;
 
+// Match the normalized, repeating, linearly filtered OpenGL ES samplers.
+constexpr sampler classroomSampler(coord::normalized, address::repeat, filter::linear);
+
 // Match Swift's field order and alignment. The renderer sends one copy per frame.
 struct Uniforms {
     float4 vrms;

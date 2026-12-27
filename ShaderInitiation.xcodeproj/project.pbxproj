@@ -13,12 +13,15 @@
 		2FA85DAB4C1DBE3EB63A39D0 /* TextureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98AF0A9FD7C0304BAE0F1B3 /* TextureLoader.swift */; };
 		2FD637CCCECAC8EE32173407 /* OpenGLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217F71EE92C51CF1502754C8 /* OpenGLTests.swift */; };
 		38157C97A2A0B61656FFE675 /* NoiseTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D96318EDA87E9F03A8914E8E /* NoiseTexture.swift */; };
+		44B407089A6B0D55F56BEFB4 /* MetalTextureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925D45F92FBF223CB6489AE9 /* MetalTextureLoader.swift */; };
 		471CF05BF54AB786098448A0 /* Solution_6.metal in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A3E4454F5B368C14CBF11 /* Solution_6.metal */; };
 		482194BCEA3784AB20CC4E54 /* Solution_5.metal in Sources */ = {isa = PBXBuildFile; fileRef = 2F96CDCBF8B5E19835679F24 /* Solution_5.metal */; };
 		4FC6B8966626FA1304C6A8CD /* Solution_3.metal in Sources */ = {isa = PBXBuildFile; fileRef = 0768EC75DD048F75D7B41125 /* Solution_3.metal */; };
 		587F9671947536FB0ABB27DA /* OpenGLRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55AEFBA0CEEB1B694B965B94 /* OpenGLRenderer.swift */; };
 		69CE074E3328EFE6FC68C0F0 /* EX_1.metal in Sources */ = {isa = PBXBuildFile; fileRef = 9F5817CCA9D6AE0204E37E6C /* EX_1.metal */; };
 		6F49C5E82CFEBBB8F021A103 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */; };
+		76B69D4023B55A017A040E21 /* Textures.metal in Sources */ = {isa = PBXBuildFile; fileRef = 3D4BDACD7809D7A874EF43CA /* Textures.metal */; };
+		79FD8DE50DDA37C673235CB5 /* SpectrumTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A763B8257B72E626CB57A8C /* SpectrumTexture.swift */; };
 		7A4BC4C31F719EBC0063FB97 /* bensound-acousticbreeze.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BD1F719EBC0063FB97 /* bensound-acousticbreeze.mp3 */; };
 		7A4BC4C41F719EBC0063FB97 /* bensound-buddy.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BE1F719EBC0063FB97 /* bensound-buddy.mp3 */; };
 		7A4BC4C51F719EBC0063FB97 /* bensound-cute.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7A4BC4BF1F719EBC0063FB97 /* bensound-cute.mp3 */; };
@@ -64,8 +67,10 @@
 		13A13D0AD4D96535A66E1866 /* EX_5.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_5.metal; sourceTree = "<group>"; };
 		1DFCF4CE1902C2DFC67F4FB5 /* ClassroomApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClassroomApp.swift; sourceTree = "<group>"; };
 		217F71EE92C51CF1502754C8 /* OpenGLTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenGLTests.swift; sourceTree = "<group>"; };
+		2A763B8257B72E626CB57A8C /* SpectrumTexture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpectrumTexture.swift; sourceTree = "<group>"; };
 		2F96CDCBF8B5E19835679F24 /* Solution_5.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_5.metal; sourceTree = "<group>"; };
 		3240BD68A1430524657DD879 /* Fullscreen.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Fullscreen.metal; sourceTree = "<group>"; };
+		3D4BDACD7809D7A874EF43CA /* Textures.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Textures.metal; sourceTree = "<group>"; };
 		4AB2C99D8F2235C0015B876E /* EX_3.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_3.metal; sourceTree = "<group>"; };
 		52306AEB5DFB8BF20988D7A0 /* RendererTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
 		55AEFBA0CEEB1B694B965B94 /* OpenGLRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenGLRenderer.swift; sourceTree = "<group>"; };
@@ -80,6 +85,7 @@
 		7A4BC4C21F719EBC0063FB97 /* bensound-funnysong.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "bensound-funnysong.mp3"; sourceTree = "<group>"; };
 		83FFAE5F2ACFC72B2E68E641 /* Renderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
 		8B7A3E4454F5B368C14CBF11 /* Solution_6.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_6.metal; sourceTree = "<group>"; };
+		925D45F92FBF223CB6489AE9 /* MetalTextureLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MetalTextureLoader.swift; sourceTree = "<group>"; };
 		93F3DD3B4F3E4E178A8429A1 /* EX_2.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = EX_2.metal; sourceTree = "<group>"; };
 		98885E59D3FBB76490B56384 /* ShaderInitiationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShaderInitiationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98BFB00D1B49D67C02A976AF /* Solution_2.metal */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.metal; path = Solution_2.metal; sourceTree = "<group>"; };
@@ -176,6 +182,8 @@
 				B96AC2ABD6C3739E06EE33D4 /* Geometry.swift */,
 				D96318EDA87E9F03A8914E8E /* NoiseTexture.swift */,
 				F98AF0A9FD7C0304BAE0F1B3 /* TextureLoader.swift */,
+				925D45F92FBF223CB6489AE9 /* MetalTextureLoader.swift */,
+				2A763B8257B72E626CB57A8C /* SpectrumTexture.swift */,
 			);
 			name = logic;
 			path = logic;
@@ -238,6 +246,7 @@
 			isa = PBXGroup;
 			children = (
 				05329ECCE1AC4E4BD5CBD933 /* ShaderDemo.metal */,
+				3D4BDACD7809D7A874EF43CA /* Textures.metal */,
 			);
 			name = extra;
 			path = extra;
@@ -392,6 +401,9 @@
 				EE46AE93A4D7698F9DF80409 /* Geometry.swift in Sources */,
 				38157C97A2A0B61656FFE675 /* NoiseTexture.swift in Sources */,
 				2FA85DAB4C1DBE3EB63A39D0 /* TextureLoader.swift in Sources */,
+				44B407089A6B0D55F56BEFB4 /* MetalTextureLoader.swift in Sources */,
+				79FD8DE50DDA37C673235CB5 /* SpectrumTexture.swift in Sources */,
+				76B69D4023B55A017A040E21 /* Textures.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

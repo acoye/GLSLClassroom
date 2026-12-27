@@ -23,10 +23,11 @@ struct ClassroomApp: App {
 enum Lesson: String, CaseIterable {
   case exercise1, exercise2, exercise3, exercise4, exercise5, exercise6
   case solution1, solution2, solution3, solution4, solution5, solution6
-  case shaderDemo
+  case textures, shaderDemo
 
   var title: String {
     switch self {
+    case .textures: "Textures"
     case .shaderDemo: "Bonus demo"
     default: rawValue.dropLast().capitalized + " " + rawValue.suffix(1)
     }
@@ -80,6 +81,10 @@ private struct Classroom: View {
         Spacer()
         if lesson == .solution6 && !playing {
           Text("Tap Play to animate the logo.")
+        }
+        if lesson == .textures && (analysis != .fft || !playing) {
+          Text(
+            analysis == .fft ? "Tap Play to see the spectrum." : "Select FFT to see the spectrum.")
         }
         Picker("Audio analysis", selection: $analysis) {
           Text("FFT").tag(AudioAnalysis.fft)

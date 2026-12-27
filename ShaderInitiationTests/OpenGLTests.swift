@@ -5,6 +5,7 @@
 //  Tests for Adrien Coye de Brunélis’s shader classroom.
 //
 
+import Metal
 import OpenGLES
 import Testing
 
@@ -12,6 +13,40 @@ import Testing
 
 @MainActor
 struct OpenGLTests {
+  @Test
+  func textureLessonMatchesMetalAcrossFrames() throws {
+    let device = try #require(MTLCreateSystemDefaultDevice())
+    let metal = try Renderer(device: device, lesson: .textures)
+    try withFramebuffer {
+      let gl = try GLProgram(lesson: .textures)
+      defer { gl.delete() }
+      var tone = [Float](repeating: 0, count: FFT.binCount)
+      tone[136] = 1
+      // Reuse both pipelines through several updates, including a return to silence.
+      for bins in [tone, [], tone, tone, []] {
+        let frame = AudioSnapshot(vrms: .zero, rms: 0, beat: 0, spectrum: bins)
+        let image = try renderMetal(metal, audio: frame)
+        gl.draw(
+          Uniforms(size: CGSize(width: 512, height: 256), time: 0, audio: frame), spectrum: bins)
+        // The middle bar samples bin 136. Check its gap and two repeats of the noise tile too.
+        for x in [8, 256, 264, 280] {
+          let bgra = image[157 * 512 + x]
+          let rgb = [16, 8, 0].map { Int((bgra >> $0) & 255) }
+          let reference = pixel(GLint(x))
+          for c in 0..<3 {
+            #expect(abs(rgb[c] - Int(reference[c])) <= 1)
+          }
+          if x == 264 && !bins.isEmpty {
+            #expect(rgb.allSatisfy { $0 > 100 })
+          } else {
+            let grain = Int(NoiseTexture.pixels[157 * 256 + x % 256] & 255)
+            #expect(abs(rgb[0] - Int((7.65 + 0.12 * Double(grain)).rounded())) <= 1)
+          }
+        }
+      }
+    }
+  }
+
   @Test
   func allLessonsDrawInES2() throws {
     try withFramebuffer {

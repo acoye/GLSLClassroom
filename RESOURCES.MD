@@ -48,24 +48,35 @@ Switch between **FFT** and **averagePower** during the same passage. [FFT.swift]
 
 Both modes average four groups of four frames. The newest group is `u.vrms.x` and the oldest is `u.vrms.w`. Try reversing their order to change the direction of motion.
 
-### OpenGL ES texture exercise
+### Texture exercise for both renderers
 
-[Geometry.swift](ShaderInitiation/logic/Geometry.swift) supplies the triangle and texture coordinates. [TextureLoader.swift](ShaderInitiation/logic/TextureLoader.swift) binds the 512 × 1 spectrum on unit 0 and the 256 × 256 pattern from [NoiseTexture.swift](ShaderInitiation/logic/NoiseTexture.swift) on unit 1 when your fragment shader samples them.
+Choose **Textures**, select **FFT** and tap **Play**. Compare [Textures.metal](ShaderInitiation/shaders/Metal/extra/Textures.metal) with [Textures.fsh](ShaderInitiation/shaders/GLSL/extra/Textures.fsh). Each of the 32 bars samples a frequency bin. The noise pattern stays fixed when you switch renderers.
 
-Try adding these uniforms above `main()` in [EX_6.fsh](ShaderInitiation/shaders/GLSL/EX_6.fsh).
+| Texture | Metal fragment parameter | GLSL uniform |
+| --- | --- | --- |
+| [Spectrum](ShaderInitiation/logic/SpectrumTexture.swift), 512 × 1 | `texture2d<float> u_texture [[texture(0)]]` | `uniform sampler2D u_texture;` |
+| [Noise](ShaderInitiation/logic/NoiseTexture.swift), 256 × 256 | `texture2d<float> u_noise [[texture(1)]]` | `uniform sampler2D u_noise;` |
 
-```glsl
-uniform sampler2D u_texture;
-uniform sampler2D u_noise;
+Both declarations are ready in the Exercise 6 starter files. You can also add them to any fragment shader. [MetalTextureLoader.swift](ShaderInitiation/logic/MetalTextureLoader.swift) and [TextureLoader.swift](ShaderInitiation/logic/TextureLoader.swift) supply the same grayscale RGBA pixels. Both use normalized coordinates, linear filtering and repeating edges. The center of bin `i` is at `(i + 0.5) / 512.0`.
+
+Try displaying the raw spectrum. In [EX_6.metal](ShaderInitiation/shaders/Metal/EX_6.metal), replace the final return statement with these lines.
+
+```metal
+float2 uv = position.xy / u.resolution;
+float power = u_texture.sample(classroomSampler, float2(uv.x, 0.5)).r;
+float grain = u_noise.sample(classroomSampler, uv).r;
+return float4(float3(power + 0.12 * grain), 1.0);
 ```
 
-Replace the final color assignment with the following lines. Select OpenGL ES, Exercise 6 and FFT, then press Play. Low frequencies appear on the left. With averagePower or playback stopped, the spectrum clears and only the noise remains.
+In [EX_6.fsh](ShaderInitiation/shaders/GLSL/EX_6.fsh), replace the final color assignment. [Geometry.swift](ShaderInitiation/logic/Geometry.swift) already supplies normalized coordinates through `v_tex_coord`.
 
 ```glsl
 float power = texture2D(u_texture, vec2(v_tex_coord.x, 0.5)).r;
 float grain = texture2D(u_noise, v_tex_coord).r;
 gl_FragColor = vec4(vec3(power + 0.12 * grain), 1.0);
 ```
+
+Rebuild and select **Exercise 6**. Low frequencies appear on the left. Switch to **averagePower** or stop playback to clear the spectrum and isolate the noise.
 
 ## Bonus
 

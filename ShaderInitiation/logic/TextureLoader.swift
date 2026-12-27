@@ -12,9 +12,6 @@ import OpenGLES
 // spectrum in place so the render loop never allocates new texture names.
 @MainActor
 struct TextureLoader {
-  static let spectrumWidth = FFT.binCount
-  static let silence = [UInt32](repeating: 0, count: spectrumWidth)
-
   private let id: GLuint
   private let location: GLint
   private let unit: GLint
@@ -51,15 +48,9 @@ struct TextureLoader {
 
   func bindSpectrum(_ bins: [Float]) {
     bind()
-    // Replicate amplitude across RGBA, including alpha, as in the original shader lab.
-    let pixels =
-      bins.count == Self.spectrumWidth
-      ? bins.map { level -> UInt32 in
-        guard level.isFinite else { return 0 }
-        return UInt32(min(max(level, 0), 1) * 255) * 0x0101_0101
-      } : Self.silence
+    let pixels = SpectrumTexture.pixels(bins)
     glTexSubImage2D(
-      GLenum(GL_TEXTURE_2D), 0, 0, 0, GLsizei(Self.spectrumWidth), 1,
+      GLenum(GL_TEXTURE_2D), 0, 0, 0, GLsizei(SpectrumTexture.width), 1,
       GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), pixels)
   }
 
