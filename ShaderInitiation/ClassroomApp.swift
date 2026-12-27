@@ -37,6 +37,7 @@ private struct Classroom: View {
   @Environment(\.scenePhase) private var phase
   @State private var lesson = Lesson.solution5
   @AppStorage("useMetal") private var useMetal = true
+  @AppStorage("analysis") private var analysis = AudioAnalysis.fft
   @State private var audio = AudioPlayer()
   @State private var playing = false
   @State private var problem: String?
@@ -80,13 +81,31 @@ private struct Classroom: View {
         if lesson == .solution6 && !playing {
           Text("Tap Play to animate the logo.")
         }
+        Picker("Audio analysis", selection: $analysis) {
+          Text("FFT").tag(AudioAnalysis.fft)
+          Text("averagePower").tag(AudioAnalysis.averagePower)
+        }
+        .pickerStyle(.segmented)
+        .frame(maxWidth: 280)
+        .padding(6)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 13))
       }
       .padding()
     }
     .onChange(of: phase) { phase in
       if phase != .active && playing { togglePlayback() }
     }
-    .alert("Playback failed", isPresented: .constant(problem != nil)) {
+    .task(id: playing ? analysis : nil) {
+      guard playing else { return }
+      do {
+        try await audio.select(analysis)
+      } catch {
+        guard !Task.isCancelled else { return }
+        problem = error.localizedDescription
+        analysis = .averagePower
+      }
+    }
+    .alert("Audio error", isPresented: .constant(problem != nil)) {
       Button("OK") { problem = nil }
     } message: {
       Text(problem ?? "")

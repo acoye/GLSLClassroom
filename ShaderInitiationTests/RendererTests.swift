@@ -26,6 +26,19 @@ struct RendererTests {
   }
 
   @Test
+  func logoUsesAnalysisSpecificGain() throws {
+    let level = SIMD4<Float>(repeating: 0.1)
+    let meter = AudioSnapshot(vrms: level, rms: 0.1, beat: 0)
+    let fft = AudioSnapshot(
+      vrms: level, rms: 0.1, beat: 0, spectrum: Array(repeating: 0.1, count: FFT.binCount))
+    let red = 157 * 512 + 354
+    let quiet = try render(.solution6, audio: meter)
+    let full = try render(.solution6, audio: fft)
+    #expect(quiet[red] == 0xFF00_0000)
+    #expect(full[red] == 0xFFFF_0000)
+  }
+
+  @Test
   func logoRespondsToAudioHistory() throws {
     // Bottom row is 1.75 pitches below center. Check both ends of the logo.
     let blue = 157 * 512 + 157

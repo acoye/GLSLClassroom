@@ -10,18 +10,25 @@ Use Xcode 16 or newer with Swift 6, the Metal toolchain and a Metal-capable iPho
 
 1. Open `ShaderInitiation.xcodeproj`, select **ShaderInitiation**, choose a destination and press ⌘R.
 2. The app opens on **Solution 5**, the finished static logo. Pick **Solution 6** and tap **Play** to animate it with the bundled track. **Stop** resets the levels to silence.
-3. Use the renderer menu to switch between **Metal** and **OpenGL ES** without changing lessons. Metal is the default. The app remembers your renderer across rebuilds.
+3. Switch between **Metal** and **OpenGL ES** at the top and **FFT** and **averagePower** at the bottom. You can change either while the track plays. The app starts with Metal and FFT and remembers both choices across rebuilds.
 4. Choose **Exercise 1** and follow the [workshop guide](RESOURCES.MD). Edit [EX_1.metal](ShaderInitiation/shaders/Metal/EX_1.metal) or [EX_1.fsh](ShaderInitiation/shaders/GLSL/EX_1.fsh), rebuild and select your exercise again.
 
 The [original slides](Slides/) cover GLSL and OpenGL ES. Both renderers draw one full-screen triangle and share audio metering. Xcode builds the Metal files into the default library. The OpenGL ES 2 renderer loads the selected vertex and fragment files from the app bundle and reports compiler errors on screen. Apple deprecated OpenGL ES in iOS 12. This path is included for teaching on runtimes that still support it.
 
 ## Audio levels
 
-The [original FFT](https://github.com/acoye/GLSLClassroom/blob/faa65c4a15dcf3dec8634fa21b9b6bd1687412bd/ShaderInitiation/logic/FFT.swift) used Accelerate/vDSP. Changes in the first 32 bins drove the beat uniform, while a smoothed mean across the spectrum drove the logo. The current [audio player](ShaderInitiation/logic/AudioPlayer.swift) reads the first channel’s overall level from AVFoundation. Both renderers use that level for the logo and its frame-to-frame change for the beat uniform. The meter provides no frequency bins, so the animation responds differently.
+Both methods follow the same [audio player](ShaderInitiation/logic/AudioPlayer.swift). Switching methods resets the smoothing history and keeps the current playback position.
+
+| Method | Logo input | Beat input |
+| --- | --- | --- |
+| [FFT](ShaderInitiation/logic/FFT.swift) | Mean of 512 smoothed spectral powers, 10× gain | Change in mean power of the first 32 bins |
+| averagePower | AVFoundation’s first-channel meter converted from dBFS to linear amplitude, 3× gain | Change in linear amplitude |
+
+The FFT uses the [original classroom algorithm](https://github.com/acoye/GLSLClassroom/blob/faa65c4a15dcf3dec8634fa21b9b6bd1687412bd/ShaderInitiation/logic/FFT.swift) with a reusable Accelerate/vDSP transform. The first time you select FFT during playback, the app decodes the first channel in the background. It keeps those samples until you stop playback, so switching back to FFT is immediate.
 
 ## Tests
 
-Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks audio metering, loads every lesson in both renderers and reads pixels from offscreen Metal and OpenGL ES renders. To run it from Terminal, substitute an installed simulator name if needed.
+Press ⌘U with an iOS 17 or newer simulator that supports both APIs. The Swift Testing suite checks frequency analysis, muted playback switching, all lesson pipelines, both logo gains and OpenGL texture sampling. To run it from Terminal, substitute an installed simulator name if needed.
 
 ```sh
 xcodebuild test -project ShaderInitiation.xcodeproj -scheme ShaderInitiation \

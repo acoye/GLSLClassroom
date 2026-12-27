@@ -15,7 +15,7 @@ The steps below use Metal names. [Classroom.h](ShaderInitiation/shaders/Metal/Cl
 | `rectangle(point, rectangleSize)` | `is_coordinates_within_rectangle(coordinates, DZR_RECTANGLE)` |
 | `columnColor(column, row)` | `color_for_index_path(column, row)` |
 | `columnHeight(column)` | `num_of_rectangles_for_column(column)` |
-| `animatedHeight(column, u.vrms)` | `num_of_rectangles_for_column_animated(column)` |
+| `animatedHeight(column, u.vrms, u.logoGain)` | `num_of_rectangles_for_column_animated(column)` |
 | `u.time`, `u.vrms`, `u.rms`, `u.beat` | `u_time`, `u_vrms`, `u_rms`, `u_beat` |
 
 ## 1. Fill the screen
@@ -42,9 +42,30 @@ In `exercise5`, the outer loop walks left across five columns. The inner loop st
 
 ## 6. Animate with music
 
-Tap **Play**. In `exercise6`, replace the fixed height with `animatedHeight(column, u.vrms)`. The result should disappear when you tap **Stop**.
+Tap **Play**. In `exercise6`, replace the fixed height with `animatedHeight(column, u.vrms, u.logoGain)`. The result should disappear when you tap **Stop**.
 
-[AudioPlayer.swift](ShaderInitiation/logic/AudioPlayer.swift) loops the bundled track and reads its level once per frame. [FilteredData.swift](ShaderInitiation/logic/FilteredData.swift) converts decibels to linear amplitude, smooths it and averages four groups of four frames. The newest group is `u.vrms.x` and the oldest is `u.vrms.w`. Try reversing their order to change the direction of motion.
+Switch between **FFT** and **averagePower** during the same passage. [FFT.swift](ShaderInitiation/logic/FFT.swift) applies a Hann window to 1,024 samples and calculates 512 squared magnitudes. [FilteredData.swift](ShaderInitiation/logic/FilteredData.swift) divides them by 4,096 and smooths each bin before averaging. In meter mode it smooths the linear amplitude from AVFoundation instead. The logo gain compensates for these different scales.
+
+Both modes average four groups of four frames. The newest group is `u.vrms.x` and the oldest is `u.vrms.w`. Try reversing their order to change the direction of motion.
+
+### OpenGL ES texture exercise
+
+[Geometry.swift](ShaderInitiation/logic/Geometry.swift) supplies the triangle and texture coordinates. [TextureLoader.swift](ShaderInitiation/logic/TextureLoader.swift) binds the 512 × 1 spectrum on unit 0 and the 256 × 256 pattern from [NoiseTexture.swift](ShaderInitiation/logic/NoiseTexture.swift) on unit 1 when your fragment shader samples them.
+
+Try adding these uniforms above `main()` in [EX_6.fsh](ShaderInitiation/shaders/GLSL/EX_6.fsh).
+
+```glsl
+uniform sampler2D u_texture;
+uniform sampler2D u_noise;
+```
+
+Replace the final color assignment with the following lines. Select OpenGL ES, Exercise 6 and FFT, then press Play. Low frequencies appear on the left. With averagePower or playback stopped, the spectrum clears and only the noise remains.
+
+```glsl
+float power = texture2D(u_texture, vec2(v_tex_coord.x, 0.5)).r;
+float grain = texture2D(u_noise, v_tex_coord).r;
+gl_FragColor = vec4(vec3(power + 0.12 * grain), 1.0);
+```
 
 ## Bonus
 

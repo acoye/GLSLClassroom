@@ -18,6 +18,7 @@ struct Uniforms {
     float time;
     float beat;
     float rms;
+    float logoGain;
 };
 
 // Metal counts pixels from the top left. Move (0, 0) to the center and use
@@ -57,10 +58,10 @@ inline float3 columnColor(int column, int row) {
     return (row < 3 ? base[column] : pastel[column]) / 255.0;
 }
 
-inline int animatedHeight(int column, float4 vrms) {
+inline int animatedHeight(int column, float4 vrms, float gain) {
     // Each component is a different slice of recent audio history.
     // Square the amplitude to emphasize peaks.
-    float4 amplitude = 3.0 * vrms;
+    float4 amplitude = gain * vrms;
     float4 level = saturate(amplitude * amplitude);
     const float heights[] = {
         5 * level.w, 3 * level.w, 7 * level.z, 5 * level.y, 7 * level.x

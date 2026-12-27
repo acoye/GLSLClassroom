@@ -89,10 +89,10 @@ final class OpenGLController: GLKViewController {
 
   override func glkView(_ view: GLKView, drawIn rect: CGRect) {
     let size = CGSize(width: view.drawableWidth, height: view.drawableHeight)
+    let snapshot = audio?.snapshot() ?? .silence
     program?.draw(
-      Uniforms(
-        size: size, time: Float(CACurrentMediaTime() - start),
-        audio: audio?.snapshot() ?? .silence))
+      Uniforms(size: size, time: Float(CACurrentMediaTime() - start), audio: snapshot),
+      spectrum: snapshot.spectrum)
   }
 }
 
@@ -105,6 +105,8 @@ private struct ShaderError: LocalizedError {
 @MainActor
 struct GLProgram {
   private let id: GLuint
+  private let spectrumTexture: TextureLoader?
+  private let noiseTexture: TextureLoader?
 
   init(lesson: Lesson) throws {
     let path: String
@@ -114,9 +116,22 @@ struct GLProgram {
       let folder = lesson.rawValue.hasPrefix("solution") ? "Solutions/" : ""
       path = folder + "EX_" + lesson.rawValue.suffix(1)
     }
-    let vertex = try Self.compile(path + ".vsh", type: GLenum(GL_VERTEX_SHADER))
+    try self.init(
+      vertexSource: Self.source(path + ".vsh"), fragmentSource: Self.source(path + ".fsh"),
+      path: path)
+  }
+
+  private static func source(_ file: String) throws -> String {
+    guard let url = Bundle.main.url(forResource: file, withExtension: nil, subdirectory: "GLSL")
+    else { throw ShaderError("Missing GLSL/" + file) }
+    return try String(contentsOf: url, encoding: .utf8)
+  }
+
+  init(vertexSource: String, fragmentSource: String, path: String) throws {
+    let vertex = try Self.compile(vertexSource, file: path + ".vsh", type: GLenum(GL_VERTEX_SHADER))
     defer { glDeleteShader(vertex) }
-    let fragment = try Self.compile(path + ".fsh", type: GLenum(GL_FRAGMENT_SHADER))
+    let fragment = try Self.compile(
+      fragmentSource, file: path + ".fsh", type: GLenum(GL_FRAGMENT_SHADER))
     defer { glDeleteShader(fragment) }
 
     id = glCreateProgram()
@@ -134,12 +149,15 @@ struct GLProgram {
       throw ShaderError(
         path + ": " + log.withUnsafeBufferPointer { String(cString: $0.baseAddress!) })
     }
+    spectrumTexture = TextureLoader(
+      program: id, sampler: "u_texture", unit: 0, width: TextureLoader.spectrumWidth,
+      pixels: TextureLoader.silence)
+    noiseTexture = TextureLoader(
+      program: id, sampler: "u_noise", unit: 1, width: NoiseTexture.size,
+      pixels: NoiseTexture.pixels)
   }
 
-  private static func compile(_ file: String, type: GLenum) throws -> GLuint {
-    guard let url = Bundle.main.url(forResource: file, withExtension: nil, subdirectory: "GLSL")
-    else { throw ShaderError("Missing GLSL/" + file) }
-    let source = try String(contentsOf: url, encoding: .utf8)
+  private static func compile(_ source: String, file: String, type: GLenum) throws -> GLuint {
     let shader = glCreateShader(type)
     source.withCString { text in
       var pointer: UnsafePointer<GLchar>? = text
@@ -159,32 +177,24 @@ struct GLProgram {
   }
 
   func delete() {
+    spectrumTexture?.delete()
+    noiseTexture?.delete()
     glUseProgram(0)
     glDeleteProgram(id)
   }
 
-  func draw(_ frame: Uniforms) {
+  func draw(_ frame: Uniforms, spectrum: [Float] = []) {
     glUseProgram(id)
     glUniform2f(glGetUniformLocation(id, "u_resolution"), frame.resolution.x, frame.resolution.y)
     glUniform1f(glGetUniformLocation(id, "u_time"), frame.time)
     glUniform1f(glGetUniformLocation(id, "u_beat"), frame.beat)
     glUniform1f(glGetUniformLocation(id, "u_rms"), frame.rms)
+    glUniform1f(glGetUniformLocation(id, "u_logoGain"), frame.logoGain)
     let v = frame.vrms
     glUniform4f(glGetUniformLocation(id, "u_vrms"), v.x, v.y, v.z, v.w)
 
-    // Interleaved clip positions and top-left UVs for the same triangle as Metal.
-    let vertices: [GLfloat] = [-1, -1, 0, 1, 3, -1, 2, 1, -1, 3, 0, -1]
-    vertices.withUnsafeBytes { bytes in
-      let stride = GLsizei(4 * MemoryLayout<GLfloat>.stride)
-      glEnableVertexAttribArray(0)
-      glEnableVertexAttribArray(1)
-      glVertexAttribPointer(0, 2, GLenum(GL_FLOAT), GLboolean(GL_FALSE), stride, bytes.baseAddress)
-      glVertexAttribPointer(
-        1, 2, GLenum(GL_FLOAT), GLboolean(GL_FALSE), stride,
-        bytes.baseAddress?.advanced(by: 2 * MemoryLayout<GLfloat>.stride))
-      glDrawArrays(GLenum(GL_TRIANGLES), 0, 3)
-      glDisableVertexAttribArray(0)
-      glDisableVertexAttribArray(1)
-    }
+    spectrumTexture?.bindSpectrum(spectrum)
+    noiseTexture?.bind()
+    Geometry.draw()
   }
 }

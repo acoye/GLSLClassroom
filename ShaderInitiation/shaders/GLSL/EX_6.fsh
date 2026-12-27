@@ -15,6 +15,7 @@ uniform vec4 u_vrms;
 uniform float u_time;
 uniform float u_beat;
 uniform float u_rms;
+uniform float u_logoGain;
 
 const vec2 DZR_RECTANGLE = vec2(0.171, 0.0428);
 const float DZR_RECTANGLE_MARGIN = 0.0214;
@@ -101,7 +102,7 @@ vec3 color_for_index_path(int column, int row) {
 
 int num_of_rectangles_for_column_animated (int section) {
     // Square the amplitude to emphasize peaks.
-    vec4 amplitude = 3.0 * u_vrms;
+    vec4 amplitude = u_logoGain * u_vrms;
     vec4 rms_pow = clamp(amplitude * amplitude, 0.0, 1.0);
     int offset = 0;
     if (section == 0) {

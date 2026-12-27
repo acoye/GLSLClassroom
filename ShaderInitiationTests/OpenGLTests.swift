@@ -14,6 +14,76 @@ import Testing
 struct OpenGLTests {
   @Test
   func allLessonsDrawInES2() throws {
+    try withFramebuffer {
+      let size = CGSize(width: 512, height: 256)
+      for lesson in Lesson.allCases {
+        let program = try GLProgram(lesson: lesson)
+        defer { program.delete() }
+        program.draw(Uniforms(size: size, time: 0, audio: .silence))
+        if lesson == .solution5 {
+          #expect(pixel(354) == [255, 0, 0, 255])
+          #expect(pixel(157) == [0, 199, 242, 255])
+        }
+        if lesson == .solution6 {
+          #expect(pixel(157) == [0, 0, 0, 255])
+          let levels = SIMD4<Float>(0.1, 0, 0, 0)
+          let meter = AudioSnapshot(vrms: levels, rms: 0.1, beat: 1)
+          program.draw(Uniforms(size: size, time: 0, audio: meter))
+          #expect(pixel(157) == [0, 0, 0, 255])
+
+          let bins = [Float](repeating: 0.1, count: FFT.binCount)
+          let fft = AudioSnapshot(vrms: levels, rms: 0.1, beat: 1, spectrum: bins)
+          program.draw(Uniforms(size: size, time: 0, audio: fft), spectrum: bins)
+          #expect(pixel(157) == [0, 199, 242, 255])
+          #expect(pixel(354) == [0, 0, 0, 255])
+        }
+        #expect(glGetError() == GLenum(GL_NO_ERROR), "Drawing \(lesson.title)")
+      }
+    }
+  }
+
+  @Test
+  func shadersCanSampleSpectrumAndNoiseIndependently() throws {
+    try withFramebuffer {
+      let program = try GLProgram(
+        vertexSource: "attribute vec4 u_position; void main() { gl_Position = u_position; }",
+        fragmentSource: """
+          precision highp float;
+          uniform sampler2D u_texture;
+          uniform sampler2D u_noise;
+          void main() {
+              vec2 uv = vec2(gl_FragCoord.x / 512.0, 0.5);
+              float bin = texture2D(u_texture, uv).r;
+              float noise = texture2D(u_noise, gl_FragCoord.xy / 256.0).r;
+              gl_FragColor = vec4(bin, noise, 0.0, 1.0);
+          }
+          """, path: "samplers")
+      defer { program.delete() }
+      let frame = Uniforms(size: CGSize(width: 512, height: 256), time: 0, audio: .silence)
+      var spectrum = [Float](repeating: 0, count: FFT.binCount)
+      spectrum[0] = 2
+      spectrum[1] = 0.5
+      spectrum[2] = .nan
+      program.draw(frame, spectrum: spectrum)
+      #expect(pixel(0)[0] == 255)
+      #expect(pixel(1)[0] == 127)
+      #expect(pixel(2)[0] == 0)
+      let noise = UInt8(truncatingIfNeeded: NoiseTexture.pixels[(255 - 157) * NoiseTexture.size])
+      #expect(pixel(0)[1] == noise)
+      program.draw(frame)
+      #expect(pixel(0) == [0, noise, 0, 255])
+      #expect(glGetError() == GLenum(GL_NO_ERROR))
+    }
+  }
+
+  private func pixel(_ x: GLint) -> [UInt8] {
+    var rgba = [UInt8](repeating: 0, count: 4)
+    // Same bottom row as the Metal test, measured from the lower left.
+    glReadPixels(x, 255 - 157, 1, 1, GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), &rgba)
+    return rgba
+  }
+
+  private func withFramebuffer(_ draw: () throws -> Void) throws {
     let context = try #require(EAGLContext(api: .openGLES2))
     let previous = EAGLContext.current()
     try #require(EAGLContext.setCurrent(context))
@@ -36,30 +106,6 @@ struct OpenGLTests {
       glCheckFramebufferStatus(GLenum(GL_FRAMEBUFFER)) == GLenum(GL_FRAMEBUFFER_COMPLETE))
     glViewport(0, 0, 512, 256)
 
-    func pixel(_ x: GLint) -> [UInt8] {
-      var rgba = [UInt8](repeating: 0, count: 4)
-      // Same bottom row as the Metal test, measured from the lower left.
-      glReadPixels(x, 255 - 157, 1, 1, GLenum(GL_RGBA), GLenum(GL_UNSIGNED_BYTE), &rgba)
-      return rgba
-    }
-
-    let size = CGSize(width: 512, height: 256)
-    for lesson in Lesson.allCases {
-      let program = try GLProgram(lesson: lesson)
-      defer { program.delete() }
-      program.draw(Uniforms(size: size, time: 0, audio: .silence))
-      if lesson == .solution5 {
-        #expect(pixel(354) == [255, 0, 0, 255])
-        #expect(pixel(157) == [0, 199, 242, 255])
-      }
-      if lesson == .solution6 {
-        #expect(pixel(157) == [0, 0, 0, 255])
-        let onset = AudioSnapshot(vrms: SIMD4(1, 0, 0, 0), rms: 1, beat: 1)
-        program.draw(Uniforms(size: size, time: 0, audio: onset))
-        #expect(pixel(157) == [0, 199, 242, 255])
-        #expect(pixel(354) == [0, 0, 0, 255])
-      }
-      #expect(glGetError() == GLenum(GL_NO_ERROR), "Drawing \(lesson.title)")
-    }
+    try draw()
   }
 }

@@ -11,6 +11,41 @@ import Testing
 @testable import ShaderInitiation
 
 struct AudioTests {
+  @Test @MainActor
+  func switchingAnalysisPreservesPlayback() async throws {
+    let url = try #require(Bundle.main.url(forResource: "bensound-epic", withExtension: "mp3"))
+    let track = try AVAudioPlayer(contentsOf: url)
+    track.volume = 0
+    track.currentTime = 60
+    let audio = AudioPlayer()
+    try audio.start(track: track)
+    defer { audio.stop() }
+
+    try await audio.select(.fft)
+    let frame = audio.snapshot()
+    #expect(frame.spectrum.count == FFT.binCount)
+    #expect(frame.rms > 0)
+    try await audio.select(.averagePower)
+    #expect(audio.snapshot().spectrum.isEmpty)
+    try await audio.select(.fft)
+    #expect(audio.snapshot().spectrum.count == FFT.binCount)
+    #expect(track.isPlaying)
+    #expect(track.currentTime >= 60)
+    audio.stop()
+    #expect(audio.snapshot() == .silence)
+  }
+
+  @Test
+  func windowWrapsAtTheEndOfTheTrack() {
+    let samples = (0..<FFT.sampleCount).map(Float.init)
+    let channel = PCMChannel(samples: samples, sampleRate: 1024)
+    let last = channel.window(at: 0.75)
+    #expect(last.count == FFT.sampleCount)
+    #expect(last.first == 768)
+    #expect(last.last == 767)
+    #expect(channel.window(at: 1) == samples)
+  }
+
   @Test
   func bundledTrackDecodes() throws {
     let url = try #require(Bundle.main.url(forResource: "bensound-epic", withExtension: "mp3"))

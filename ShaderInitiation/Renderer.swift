@@ -16,6 +16,7 @@ struct Uniforms {
   let time: Float
   let beat: Float
   let rms: Float
+  let logoGain: Float
 
   init(size: CGSize, time: Float, audio: AudioSnapshot) {
     vrms = audio.vrms
@@ -23,6 +24,8 @@ struct Uniforms {
     self.time = time
     beat = audio.beat
     rms = audio.rms
+    // The original FFT produces mean squared magnitudes. Metering gives linear amplitude.
+    logoGain = audio.spectrum.isEmpty ? 3 : 10
   }
 }
 
